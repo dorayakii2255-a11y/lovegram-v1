@@ -2,8 +2,18 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "query", "key": "p" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
       "destination": "/lovetype.html",
+      "permanent": false
+    },
+    {
+      "source": "/village.html",
+      "destination": "/",
       "permanent": false
     }
   ]
