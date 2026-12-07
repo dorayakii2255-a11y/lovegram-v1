@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恋愛タイプ診断 24問8つの動物タイプでわかる、あなたの「好きのカタチ」|ラブグラム</title>
+<meta name="description" content="24の質問で、あなたの恋愛傾向を8つの動物タイプに診断。気持ちの表し方・距離感・進め方の3軸でわかる、無料の恋愛タイプ診断です。Kindle本『恋愛タイプ診断 24問』の診断がそのまま受けられます。">
+<meta property="og:title" content="恋愛タイプ診断 24問|8つの動物タイプでわかる、あなたの「好きのカタチ」">
+<meta property="og:description" content="24の質問に答えるだけ。あなたの恋愛傾向が8つの動物タイプでわかります。相性チェック・結果のシェアもできます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lovegram.jp/lovetype24.html">
+<meta property="og:image" content="https://lovegram.jp/ogp-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lovegram.jp/ogp-v2.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8374174874157238"
+crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#fffaf9;
+--card:#ffffff;
+--ink:#4a3a44;
+--sakura:#f06292;
+--sakura-soft:#ffe4ec;
+--gold:#c9a05a;
+--muted:#9b8a93;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:'Zen Kaku Gothic New',sans-serif;
+background:
+radial-gradient(70vw 50vw at 100% 0%, #fff0f4 0%, transparent 55%),
+radial-gradient(60vw 45vw at 0% 100%, #fdf3ea 0%, transparent 55%),
+var(--paper);
+color:var(--ink);
+min-height:100svh;
+line-height:1.9;
+letter-spacing:.02em;
+}
+.wrap{max-width:520px;margin:0 auto;padding:24px 20px 64px}
+.screen{display:none}
+.screen.active{display:block;animation:rise.5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none}}
+.brand{
+font-family:'Shippori Mincho',serif;
+font-size:13px;letter-spacing:.42em;color:var(--gold);
+text-align:center;margin:26px 0 6px;
+}
+h1{
+font-family:'Shippori Mincho',serif;
+font-weight:600;font-size:clamp(27px,7.6vw,36px);
+text-align:center;line-height:1.55;color:#3d2e37;
+}
+h1.accent{color:var(--sakura)}
+.lede{color:var(--muted);font-size:14px;text-align:center;margin:18px 0 30px}
+.card{
+position:relative;
+background:var(--card);
+border:1px solid #f3d9e2;
+border-top:4px solid var(--sakura);
+border-radius:14px;
+padding:26px 22px;
+box-shadow:0 14px 34px rgba(240,98,146,.12);
+}
+.card.seal{
+position:absolute;top:-16px;right:16px;
+background:var(--sakura);color:#fff;
+font-family:'Shippori Mincho',serif;font-size:10px;letter-spacing:.18em;
+border-radius:999px;padding:7px 14px;
+box-shadow:0 6px 14px rgba(240,98,146,.35);
+}
+.card.goldcard{border-top-color:var(--gold)}
+.card.goldcard.seal{background:var(--gold);box-shadow:0 6px 14px rgba(201,160,90,.35)}
+.btn{
+display:block;width:100%;
+font-family:'Zen Kaku Gothic New',sans-serif;
+font-weight:700;font-size:16px;letter-spacing:.08em;
+color:#fff;text-align:center;text-decoration:none;
+background:linear-gradient(135deg,var(--sakura),#ff8fb3);
+border:none;border-radius:999px;
+padding:16px;margin-top:26px;cursor:pointer;
+transition:transform.15s ease,box-shadow.15s ease;
+box-shadow:0 10px 24px rgba(240,98,146,.3);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{
+background:#fff;color:var(--sakura);
+border:1.5px solid var(--sakura);box-shadow:none;
+}
+.btn.goldbtn{background:linear-gradient(135deg,var(--gold),#dec084);box-shadow:0 10px 24px rgba(201,160,90,.3)}
+.btn.xbtn{background:#22252a;box-shadow:0 10px 24px rgba(34,37,42,.25)}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.progress.bar{flex:1;height:6px;background:var(--sakura-soft);border-radius:3px;overflow:hidden}
+.progress.fill{height:100%;width:0;background:linear-gradient(90deg,#ff8fb3,var(--sakura));transition:width.4s ease}
+.progress.count{font-size:12px;color:var(--muted);letter-spacing:.1em;min-width:52px;text-align:right}
+.mode-badge{font-size:11px;color:var(--sakura);border:1px solid var(--sakura);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.qnum{
+font-family:'Shippori Mincho',serif;color:var(--sakura);
+font-size:12px;letter-spacing:.3em;margin-bottom:8px;
+}
+.qtext{
+font-family:'Shippori Mincho',serif;font-weight:600;
+font-size:19px;line-height:1.8;margin-bottom:24px;min-height:4.2em;color:#3d2e37;
+}
+.choice{
+display:block;width:100%;text-align:left;
+font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);
+background:#fff;
+border:1.5px solid #f3d9e2;
+border-radius:12px;padding:16px 18px;margin-bottom:14px;cursor:pointer;
+transition:background.15s ease,border-color.15s ease,transform.12s ease;
+box-shadow:0 3px 10px rgba(240,98,146,.06);
+}
+.choice:hover{background:var(--sakura-soft);border-color:var(--sakura)}
+.choice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.choice:active{transform:scale(.985)}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+.backbtn{
+display:block;margin:18px auto 0;
+font-family:inherit;font-size:13px;color:var(--muted);
+background:none;border:none;cursor:pointer;
+text-decoration:underline;text-underline-offset:3px;
+padding:8px 12px;
+}
+.backbtn:hover{color:var(--sakura)}
+.backbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.deliver{
+font-family:'Shippori Mincho',serif;text-align:center;
+color:var(--muted);font-size:13px;letter-spacing:.28em;margin-bottom:16px;
+}
+.type-code{text-align:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--gold);margin:6px 0 -2px}
+.type-name{
+font-family:'Shippori Mincho',serif;font-weight:700;
+font-size:clamp(25px,7.2vw,33px);text-align:center;color:var(--sakura);
+margin:10px 0 4px;line-height:1.5;
+}
+.catch{
+text-align:center;font-size:13px;color:var(--gold);
+letter-spacing:.06em;margin-bottom:16px;
+}
+.chara-face{text-align:center;margin-top:6px}
+.chara-face svg{width:140px;height:140px}
+.kwchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.kwchips span{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid #f3c6d6;background:var(--sakura-soft);color:var(--ink)}
+.result-sec{margin-top:22px}
+.result-sec h3{
+font-family:'Shippori Mincho',serif;font-size:14px;font-weight:600;
+color:var(--sakura);letter-spacing:.18em;margin-bottom:8px;
+padding-bottom:6px;border-bottom:1px dashed #f3c6d6;
+}
+.result-sec p{font-size:14px;color:var(--ink)}
+.axes{margin-top:8px}
+.axis{margin-bottom:14px}
+.axis.labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.axis.labels.lead{color:var(--sakura);font-weight:700}
+.axis.gname{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:2px}
+.axis.track{height:8px;background:var(--sakura-soft);border-radius:4px;overflow:hidden}
+.axis.val{height:100%;background:linear-gradient(90deg,#ffb3c9,var(--sakura));border-radius:4px;width:0;transition:width.8s ease}
+.axis.pct{font-size:11px;color:var(--gold);text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
+.minis{display:flex;justify-content:center;gap:6px;margin:22px 0 4px}
+.minis svg{width:64px;height:64px}
+.minis-cap{font-size:12px;color:var(--muted);text-align:center;margin-bottom:2px}
+.invite-hero{text-align:center;margin-bottom:8px}
+.invite-name{font-family:'Shippori Mincho',serif;font-weight:700;font-size:22px;color:var(--sakura)}
+.invite-msg{font-size:13.5px;color:var(--ink);line-height:2;background:var(--sakura-soft);border:1.5px solid var(--sakura);border-radius:12px;padding:14px 16px;margin-top:12px}
+.invite-msg b{color:var(--sakura)}
+.bookhook{font-family:'Shippori Mincho',serif;font-weight:700;font-size:16.5px;color:#3d2e37;line-height:1.7;margin-bottom:8px}
+.booklist{margin:10px 0 4px 20px;font-size:13.5px}
+.booklist li{margin-bottom:2px}
+.compat{margin-top:22px}
+.pair{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:8px}
+.pair svg{width:92px;height:92px}
+.pair.heart{font-size:22px}
+.pair-names{text-align:center;font-size:12px;color:var(--muted);margin-top:2px}
+.sym-big{font-family:'Shippori Mincho',serif;font-weight:700;font-size:44px;text-align:center;color:var(--sakura);line-height:1.3}
+.sym-meaning{text-align:center;font-size:13.5px;color:var(--ink)}
+.sym-note{font-size:13.5px;margin-top:12px}
+select.pselect{
+width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+background:#fff;border:1.5px solid #f3d9e2;border-radius:12px;
+padding:13px 14px;margin-bottom:12px;cursor:pointer;
+}
+select.pselect:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sellabel{font-size:12px;color:var(--muted);margin-bottom:4px}
+.tiebox{margin-top:22px;background:#faf3e6;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.tiebox b{color:#a9853f}
+.typelinks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.typelinks a{font-size:13.5px}
+footer{margin-top:40px;text-align:center;font-size:11px;color:var(--muted)}
+footer a{color:inherit}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "恋愛タイプ診断 24問", "url": "https://lovegram.jp/lovetype24.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "description": "24問であなたの恋愛傾向を8つの動物タイプで診断する無料の恋愛タイプ診断。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "ラブグラム", "url": "https://lovegram.jp/"}}</script>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 表紙 -->
+<section class="screen active" id="scr-top">
+<p class="brand">LOVEGRAM</p>
+<div class="invite-hero" id="inviteHero" hidden>
+<p class="deliver">— 相性診断のご招待 —</p>
+<div class="chara-face" id="inviterChara"></div>
+<p class="invite-name" id="inviterName"></p>
+<p class="invite-msg">この子があなたを待っています💌<br>あなたも診断すると、<b>ふたりの相性</b>がわかります。</p>
+</div>
+<div id="normalHero">
+<h1>あなたの「好き」には、<br><span class="accent">カタチ</span>がある。</h1>
+<p class="lede">24の質問に直感で答えるだけ。<br>気持ちの表し方・距離感・進め方、3つの軸から、<br>あなたの恋愛傾向を8つの動物タイプで診断します。</p>
+<div class="minis" id="minis" aria-hidden="true"></div>
+<p class="minis-cap">8タイプの動物キャラクターから、あなたはどの子?</p>
+</div>
+<button class="btn" id="start">診断をはじめる(無料・約3分)</button>
+<p class="note">結果はその場で表示されます。登録は不要です。</p>
+<div class="result-sec" style="margin-top:34px">
+<h3>恋愛タイプ診断 24問とは</h3>
+<p style="font-size:13px">ラブグラム編集部のKindle本『恋愛タイプ診断 24問』に収録された診断を、サイトでも無料で受けられるようにしたものです。気持ちの「表し方」(E:表す/I:秘める)、「距離感」(C:密着/D:自立)、関係の「進め方」(R:リード/S:サポート)という3つの軸の組み合わせで、<a href="/type24-list.html" style="color:var(--sakura)">8つの動物タイプ</a>に判定します。本では、タイプ別の「距離の取り方」「そのまま送れるLINE文例」「NGな一言」まで読めます。</p>
+</div>
+<div class="result-sec" style="margin-top:18px">
+<h3>診断ロジックについて</h3>
+<p style="font-size:13px">24問は3つのグループ(各8問)に分かれ、グループごとに多く選んだほうの記号があなたの記号になります。同点になった軸がある場合は、その記号を入れ替えたタイプも「もう一つの顔」として結果に表示します。心理学の学術的な診断ツールではなく、自己理解のきっかけになることを目的としたエンターテインメントコンテンツです。当てはまらない部分があっても、気軽に読み物として楽しんでください。</p>
+</div>
+</section>
+
+<!-- 質問 -->
+<section class="screen" id="scr-q">
+<div class="progress">
+<span class="mode-badge" id="groupBadge">気持ちの表し方</span>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="count" id="count">1 / 24</div>
+</div>
+<p class="qnum" id="qnum">Q1</p>
+<p class="qtext" id="qtext"></p>
+<button class="choice" id="optA"></button>
+<button class="choice" id="optB"></button>
+<p class="hint">迷ったら、直感でより近いほうを選んでください</p>
+<button class="backbtn" id="back" hidden>← ひとつ前の質問に戻る</button>
+</section>
+
+<!-- 結果 -->
+<section class="screen" id="scr-r">
+<p class="deliver" id="deliverTitle">— あなたの恋の診断書 —</p>
+<div id="resultOrder">
+<div class="card" id="myCard">
+<span class="seal">診断結果</span>
+<div class="chara-face" id="rChara"></div>
+<p class="type-code" id="rCode"></p>
+<p class="type-name" id="rName"></p>
+<p class="catch" id="rCatch"></p>
+<div class="kwchips" id="rKw"></div>
+
+<div class="result-sec" id="axesSec">
+<h3>あなたの3つの軸</h3>
+<div class="axes" id="axes"></div>
+</div>
+
+<div class="result-sec">
+<h3>特徴</h3>
+<p id="rFeature"></p>
+</div>
+<div class="result-sec">
+<h3 id="rAffH"></h3>
+<p id="rAffirm"></p>
+</div>
+<div class="result-sec">
+<h3>相性のヒント</h3>
+<p id="rCompat"></p>
+</div>
+<div class="tiebox" id="tieBox" hidden></div>
+</div>
+
+<!-- 本への導線(funnel-page.md §2-3) -->
+<div class="card goldcard" id="bookCard">
+<span class="seal">本のご案内</span>
+<div class="result-sec" style="margin-top:2px">
+<h3 style="color:#a9853f;border-bottom-color:#e8d9b8" id="bookH"></h3>
+<p class="bookhook" id="bookHook"></p>
+<p id="bookText" style="font-size:14px"></p>
+<ul class="booklist">
+<li>相手との距離の取り方</li>
+<li>そのまま送れるLINE文例</li>
+<li>言ってはいけないNGな一言</li>
+</ul>
+</div>
+<a class="btn goldbtn" href="/book.html" style="margin-top:18px">Kindleで自分のタイプの章を読む</a>
+<p class="note">本の紹介・価格・Kindle Unlimitedの案内は紹介ページにまとめています。</p>
+</div>
+
+<!-- 相性チェック -->
+<div class="card compat" id="compatCard">
+<span class="seal">ふたりの相性</span>
+<div class="result-sec" style="margin-top:2px">
+<h3>気になる人との相性チェック</h3>
+<p style="font-size:13.5px">相手のタイプを選ぶと、本の相性マトリクス(8×8)で組み合わせをチェックできます。相手のタイプが分からないときは、診断を送って受けてもらうのがおすすめです。</p>
+</div>
+<p class="sellabel" style="margin-top:14px">あなたのタイプ</p>
+<select class="pselect" id="selMe"></select>
+<p class="sellabel">相手のタイプ</p>
+<select class="pselect" id="selYou"></select>
+<div id="compatResult" hidden>
+<div class="pair"><span id="cMe"></span><span class="heart">💗</span><span id="cYou"></span></div>
+<p class="pair-names" id="cNames"></p>
+<p class="sym-big" id="cSym"></p>
+<p class="sym-meaning" id="cMeaning"></p>
+<p class="sym-note" id="cNote" hidden></p>
+<p class="note" style="text-align:left">相性は「合う・合わない」の判定ではなく、「どこを工夫すればいいか」の地図です。64通りすべての組み合わせと、すれ違いやすい組み合わせで使える文例は、本『恋愛タイプ診断 24問』の相性マトリクスで読めます。</p>
+<a class="sub" href="/book.html" style="display:block;text-align:center;font-size:13px;color:var(--gold);margin-top:10px;font-weight:700">本の紹介ページを見る →</a>
+</div>
+</div>
+</div>
+
+<button class="btn" id="invite">💌 気になる人に診断を送る</button>
+<a class="btn xbtn" id="shareX" href="#" target="_blank" rel="noopener" style="text-decoration:none">𝕏 Xで結果をシェアする</a>
+<button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
+<button class="btn ghost" id="share">結果をテキストでシェアする</button>
+<button class="btn ghost" id="retry">もう一度診断する</button>
+<a class="btn ghost" href="/type24-list.html" style="text-decoration:none">8タイプの一覧を見る</a>
+<p class="note">この診断はエンタメ目的です。医療的・学術的な診断ではありません。</p>
+</section>
+
+<footer><a href="/lovetype.html" style="color:inherit">恋愛タイプ診断(16タイプ)</a> ・ <a href="/type24-list.html" style="color:inherit">8タイプ一覧</a> ・ <a href="/book.html" style="color:inherit">本の紹介</a> ・ <a href="/hsp.html" style="color:inherit">HSP気質チェック</a> ・ <a href="/miari.html" style="color:inherit">脈ありチェッカー</a> ・ <a href="/reunion.html" style="color:inherit">易で見る復縁診断</a> ・ <a href="/privacy.html" style="color:inherit">プライバシーポリシー</a><br>© LOVEGRAM — lovegram.jp</footer>
+</div>
+
+<script>
+/* ================= データ(本『恋愛タイプ診断 24問』manuscript.md が正本) ================= */
+const QUESTIONS=[{"g": 0, "q": "好きな人ができたとき、あなたは？", "a": "態度や言葉に、つい気持ちが出てしまう", "b": "まずは様子を見て、気持ちは内にしまっておく", "s": "E"}, {"g": 0, "q": "嬉しいことや楽しいことがあったとき、相手には？", "a": "その日のうちに連絡して共有したい", "b": "次に会ったときに話せばいい", "s": "E"}, {"g": 0, "q": "寂しくなったとき、あなたは？", "a": "我慢できずに相手のことを考えて過ごすことが多い", "b": "「会いたい」と素直に言葉にして伝える", "s": "I"}, {"g": 0, "q": "相手に不満を感じたときは？", "a": "その場で話し合いたい", "b": "気持ちを整理してから伝えたい", "s": "E"}, {"g": 0, "q": "「好き」という気持ちの示し方は？", "a": "言葉よりも、行動や態度で示すほうだ", "b": "言葉ではっきり伝えるほうだ", "s": "I"}, {"g": 0, "q": "デートのあと、あなたは？", "a": "楽しかったという感想を、その日のうちに送る", "b": "感想の連絡はあまりしない", "s": "E"}, {"g": 0, "q": "周りの人から、あなたの気持ちは？", "a": "顔に出やすいと言われる", "b": "何を考えているか分からないと言われる", "s": "E"}, {"g": 0, "q": "相手の誕生日や記念日は？", "a": "盛大に祝って、喜ぶ顔を見たい", "b": "派手さより、二人で静かに祝いたい", "s": "E"}, {"g": 1, "q": "理想の休日の過ごし方は？", "a": "朝から夜まで、できるだけ一緒にいたい", "b": "一緒に過ごす時間と、それぞれの時間の両方がほしい", "s": "C"}, {"g": 1, "q": "普段の連絡の頻度は？", "a": "こまめにやり取りできると嬉しい", "b": "用件があるときの連絡で十分", "s": "C"}, {"g": 1, "q": "会う頻度で心地いいのは？", "a": "週に何度でも会いたい", "b": "週に1回くらいがちょうどいい", "s": "C"}, {"g": 1, "q": "二人で旅行に行くなら？", "a": "基本はずっと一緒に行動したい", "b": "途中、別行動の自由時間もほしい", "s": "C"}, {"g": 1, "q": "相手が忙しくて、しばらく会えない週は？", "a": "かなり寂しくて、そわそわしてしまう", "b": "自分の時間が増えたと思えば平気", "s": "C"}, {"g": 1, "q": "一人の時間について、あなたは？", "a": "恋人がいても、一人の時間は絶対に必要だ", "b": "一人の時間はそんなにいらない", "s": "D"}, {"g": 1, "q": "住む場所の距離感は？", "a": "できるだけ近くに住みたい", "b": "適度な距離があるほうが心地いい", "s": "C"}, {"g": 1, "q": "朝起きて、まずすることは？", "a": "相手に「おはよう」の連絡をする", "b": "まずは自分の支度や予定の確認", "s": "C"}, {"g": 2, "q": "デートの計画は？", "a": "自分が決めて、相手を連れていきたい", "b": "相手に決めてもらうほうが楽しい", "s": "R"}, {"g": 2, "q": "気になる人ができたときは？", "a": "自分から話しかけて距離を縮める", "b": "きっかけができるのを待つ", "s": "R"}, {"g": 2, "q": "行きたいお店があるときは？", "a": "自分から「ここに行こう」と提案する", "b": "まず相手の希望を聞く", "s": "R"}, {"g": 2, "q": "告白のタイミングが来たら？", "a": "自分から気持ちを伝えたい", "b": "できれば相手から伝えてほしい", "s": "R"}, {"g": 2, "q": "ケンカをしてしまったとき、仲直りは？", "a": "自分から声をかけることが多い", "b": "相手の様子を見てから動く", "s": "R"}, {"g": 2, "q": "記念日の過ごし方は？", "a": "自分でプランを立ててサプライズしたい", "b": "二人で相談して決めたい、相手のプランも歓迎", "s": "R"}, {"g": 2, "q": "普段の連絡の主導権は？", "a": "自分から連絡を始めることが多い", "b": "返信が中心で、自分からは少なめ", "s": "R"}, {"g": 2, "q": "将来の話（結婚観など）は？", "a": "タイミングを見て自分から切り出す", "b": "自然な流れで話が出るのを待つ", "s": "R"}];
+const AXES=[{"pair": ["E", "I"], "gname": "気持ちの表し方", "left": "表す", "right": "秘める"}, {"pair": ["C", "D"], "gname": "距離感の取り方", "left": "密着", "right": "自立"}, {"pair": ["R", "S"], "gname": "関係の進め方", "left": "リード", "right": "サポート"}];
+const TYPES={"ECR": {"name": "全力まっすぐ犬", "catch": "好きは、全力で届けたい", "kw": ["まっすぐ", "熱量高め", "安心感"], "feature": "気持ちを表に出すことが得意で、好きになったら一直線。連絡はこまめ、会う約束は自分から取り付け、デートの計画も自分で立てます。裏表がなく、考えていることが顔と行動に出るので、相手からは「分かりやすい人」と思われます。恋愛の熱量が高く、付き合う前から付き合った後まで、その熱が冷めにくいタイプです。", "affTitle": "その熱は「重さ」じゃなくて「誠実さ」です", "affirm": "熱量が高いことを「重いのでは」と心配する人が多いのですが、見方を変えてください。気持ちを隠さず、逃げず、まっすぐ届け続けるのは、実は一番誠実な愛し方です。相手を不安にさせない愛情表現は、誰にでもできることではありません。あなたの熱は欠点ではなく、パートナーに「大切にされている実感」を与え続ける才能です。", "compat": "愛情を素直に受け取って喜んでくれる甘え上手うさぎ、一途ペンギンと好相性。自立型の相手とは、熱量の調整が長続きの鍵です。", "hook": "その熱量、「重い」じゃなくて「誠実さ」です。届け方のコツは本で", "slug": "inu", "emoji": "🐶"}, "ECS": {"name": "甘え上手うさぎ", "catch": "一緒にいる時間が、いちばんの愛情", "kw": ["素直", "甘え上手", "反応がいい"], "feature": "甘えることと、気持ちを表現することが得意なタイプです。寂しいときは素直に寂しいと言え、嬉しいときは思いきり喜べる。その感情表現の豊かさが、相手の「守ってあげたい」「喜ばせたい」という気持ちを引き出します。関係の主導権は相手に委ねることが多く、一緒にいる時間そのものに幸せを感じる、密着度の高さも特徴です。", "affTitle": "甘えられるのは「弱さ」じゃなくて「信頼の技術」です", "affirm": "人に甘えるのが苦手な人は、実はたくさんいます。素直に頼り、素直に喜べることは、相手に「必要とされている実感」を与える立派な技術です。あなたの反応の良さは、パートナーにとって大きなやりがいになります。甘え上手は欠点ではありません。関係を温かく保つ、れっきとした才能です。", "compat": "引っ張ることが好きな全力まっすぐ犬、不器用ガード熊と好相性。あなたの甘えを受け止めて喜んでくれる相手とは、強い安定感が生まれます。", "hook": "甘え上手は才能です。重くならない甘え方の文例は本で", "slug": "usagi", "emoji": "🐰"}, "EDR": {"name": "自由ハンター虎", "catch": "追いかけたいのは、本気の相手だけ", "kw": ["自立", "行動力", "正直"], "feature": "自分の気持ちに正直で、行動力があり、かつ自分の時間と自由を大切にするタイプです。気になる相手ができたら自分からアプローチし、デートでも主導権を取ることが多い一方、付き合った後も一人の趣味や友人との時間を手放しません。恋愛が生活のすべてにはならず、熱しやすく見えて、実は相手をよく見極める冷静さも持ち合わせています。", "affTitle": "自由を手放さないのは「薄情」じゃなくて「長続きの設計」です", "affirm": "恋愛に全部を注がないことを、冷たいと誤解されることがあります。でも、自分を満たせている人ほど、相手に依存せず、健全な関係を長く続けられます。自分の世界を持ち続けることは、パートナーから見ても魅力であり続けます。あなたの自由は、関係を壊すものではなく、関係を新鮮に保つ仕組みです。", "compat": "同じく自立型の軽やかツバメ、静かな観察フクロウと好相性。密着型の相手とは、会う頻度や連絡の期待値を早めにすり合わせることが大切です。", "hook": "自由と恋愛は両立できます。その設計図は本で", "slug": "tora", "emoji": "🐯"}, "EDS": {"name": "軽やかツバメ", "catch": "軽やかに、でも嘘はつかない", "kw": ["さわやか", "合わせ上手", "風通し"], "feature": "人当たりが良く、気持ちの表現も軽やかで、恋愛を重くしすぎないタイプです。相手のペースに合わせることが得意で、デートでも「あなたが行きたいところでいいよ」が自然に出てきます。一人の時間や自分の予定を大切にし、恋愛が生活の中心を占めすぎないバランス感覚を持っています。好意は態度に出るものの、ベタベタした表現より、さわやかな距離感で好意を示すスタイルです。", "affTitle": "軽やかさは「本気じゃない」じゃなくて「相手を疲れさせない優しさ」です", "affirm": "重くならない付き合い方ができる人は、長く愛されます。一緒にいて疲れない、風通しの良い関係を作る力は、恋愛の持続力そのものです。あなたの軽やかさは、相手の自由と気持ちを尊重する姿勢の表れであり、決して気持ちが浅い証拠ではありません。", "compat": "適度に引っ張ってくれる自由ハンター虎、孤高オオカミと好相性。あなたの軽やかさに相手の決断力が加わると、関係が心地よく前進します。", "hook": "「どっちでもいい」を卒業する一言の作り方は本で", "slug": "tsubame", "emoji": "🐦"}, "ICR": {"name": "不器用ガード熊", "catch": "言葉より、そばで守る", "kw": ["誠実", "行動で示す", "安定感"], "feature": "気持ちを言葉にするのは苦手でも、行動で相手を守ろうとするタイプです。好きな人のためなら、送り迎え、荷物持ち、困ったときの助っ人など、実務的な愛情表現を惜しみません。関係では自分が主導権を取り、相手をリードすることに安心感を覚えます。一緒にいる時間を大切にしますが、それを言葉で要求することは少なく、「気づいたらそばにいる」という形で寄り添います。", "affTitle": "不器用さは「冷たさ」じゃなくて「嘘のなさ」です", "affirm": "言葉でうまく飾れない人は、逆に言えば、気持ちをごまかすこともできない人です。言ったことは守り、約束は破らない。その実直さは、長く一緒にいるほど価値が増す愛情です。「分かってくれる人には深く届く」のがあなたの愛し方であり、それは決して劣った形ではありません。", "compat": "行動の愛情を読み取って言葉で返してくれる甘え上手うさぎと好相性。あなたの不器用さを「かわいい」と思ってくれる相手とは、深い信頼関係が育ちます。", "hook": "行動に「ひとこと」を添えるだけで届き方が変わります。その文例は本で", "slug": "kuma", "emoji": "🐻"}, "ICS": {"name": "一途ペンギン", "catch": "浮気？ そんな暇があったら相手を見てる", "kw": ["一途", "観察上手", "穏やか"], "feature": "一度好きになった相手に深く一途で、静かに長く愛するタイプです。気持ちを大げさに表現することは少なく、連絡も控えめですが、相手のことをよく観察し、覚えています。関係では相手のペースに合わせることが多く、自分の希望より相手の喜びを優先しがちです。浮ついた気持ちとは無縁で、安定した関係を何より大切にします。恋愛の数は少なくても、一つひとつが重いのです。", "affTitle": "静かな愛情は「物足りなさ」じゃなくて「深さ」です", "affirm": "派手な表現がないことを物足りないと感じる人がいるかもしれません。でも、相手の小さな変化に気づき、毎日の小さな優しさを積み重ねる愛情は、時間をかけてしか育ちません。あなたの誠実さと持続力は、8タイプの中でも随一です。静かであることは、浅いこととは正反対なのです。", "compat": "あなたの静かな愛情を汲み取って言葉で返してくれる全力まっすぐ犬と好相性。表現豊かな相手は、あなたの愛情の「翻訳者」になってくれます。", "hook": "尽くす前に、希望を一つ言う。その言い方の文例は本で", "slug": "penguin", "emoji": "🐧"}, "IDR": {"name": "孤高オオカミ", "catch": "群れない。でも、選んだ相手は離さない", "kw": ["ブレない", "決断力", "忠誠心"], "feature": "自分の世界と価値観をしっかり持ち、恋愛でも自分のペースを崩さないタイプです。気持ちを言葉で飾ることは少なく、連絡も必要最低限になりがちですが、それは冷たいのではなく、表現方法が違うだけです。気になる相手には自分から静かにアプローチし、関係の主導権も自然と握ります。一人の時間を深く愛し、その分、一度「この人だ」と決めた相手への責任感と忠誠心は非常に強いのが特徴です。", "affTitle": "距離を置くのは「壁」じゃなくて「誠実なペース」です", "affirm": "誰にでも同じ顔を見せないことは、裏を返せば、選んだ相手にだけ特別な自分を見せるということです。あなたの言葉は少ない分、一つひとつに嘘がなく、重みがあります。ブレない軸と決断力は、パートナーにとって大きな安心材料です。群れない強さは、そのまま「選ばれた相手への誠実さ」でもあります。", "compat": "あなたの距離感を尊重しつつ自分の世界も持っている軽やかツバメ、静かな観察フクロウと好相性。干渉し合わない関係の中で、深い信頼が育ちます。", "hook": "距離の理由を一度言葉にすると、相手の不安が消えます。その文例は本で", "slug": "ookami", "emoji": "🐺"}, "IDS": {"name": "静かな観察フクロウ", "catch": "よく見ている。それが愛情の形", "kw": ["観察眼", "聞き上手", "安定感"], "feature": "相手のことを静かによく観察し、言葉より理解で愛情を示すタイプです。感情表現は控えめで、自分のペースと一人の時間を大切にします。関係では相手の主導に合わせることが多く、争いを好みません。派手なアプローチはしませんが、相手の好みや体調、前の会話の内容をよく覚えていて、さりげない気配りで「分かってくれる人」という印象を与えます。知性的で落ち着いた雰囲気があり、話すと深い、という評価を受けやすいタイプです。", "affTitle": "受け身なのは「他人事」じゃなくて「相手を主役にできる力」です", "affirm": "自分の話より相手の話を聞き、相手の望みを先回りして察する。その姿勢は、恋愛だけでなく人間関係全体で信頼を集める力です。「この人には何でも話せる」と思ってもらえることは、派手なアプローチより、ずっと希少な魅力です。あなたの静けさは、相手の居場所を作る優しさです。", "compat": "あなたの静かな愛情を読み取る力のある自由ハンター虎、全力まっすぐ犬と好相性。行動力のある相手が関係を前に進め、あなたの理解力がそれを深める、良い分担ができます。", "hook": "気づきを言葉に変える翻訳表は本で", "slug": "fukurou", "emoji": "🦉"}};
+const ORDER=["ECR", "ECS", "EDR", "EDS", "ICR", "ICS", "IDR", "IDS"];
+const MATRIX=[["△", "◎", "○", "○", "○", "◎", "△", "○"], ["◎", "○", "○", "△", "◎", "○", "△", "○"], ["○", "○", "△", "◎", "△", "○", "○", "◎"], ["○", "△", "◎", "○", "○", "○", "◎", "○"], ["○", "◎", "△", "○", "△", "○", "△", "○"], ["◎", "○", "○", "○", "○", "△", "○", "△"], ["△", "△", "○", "◎", "△", "○", "△", "◎"], ["○", "○", "◎", "○", "○", "△", "◎", "○"]];
+const SYM_MEANING={"◎": "とても好相性。自然体でうまくいきやすい", "○": "良い相性。少しの工夫で心地よく続く", "△": "工夫が要る相性。違いを理解すれば深まる"};
+const FEATURED={"ECR|ECS": "表現力と受け取り力の理想的な循環です。犬の全力の愛情を、うさぎが素直に喜んで受け取る。その喜びが犬のモチベーションをさらに上げる。注意点は、犬の熱がうさぎのペースを追い越さないことだけです。", "EDR|EDS": "自由を愛する者同士の、風通しの良い組み合わせです。束縛のストレスが少なく、互いの世界を尊重できます。課題は関係の深め方。軽やかさのまま年月が過ぎやすいので、大事な節目では虎の決断力が頼りになります。", "ECS|ICR": "「守る側」と「甘える側」の安定した組み合わせです。熊の不器用な行動の愛情を、うさぎが言葉と反応で返してくれるため、熊は「伝わっている」安心感を得られます。うさぎの寂しがりも、そばにいる熊の存在が静かに埋めてくれます。", "IDR|IDS": "言葉少なめ同士の、深い理解でつながる組み合わせです。干渉し合わず、それぞれの時間を尊重しながら、静かな信頼を積み上げます。課題は、気持ちの確認不足。節目ごとに短く言葉を交わす習慣が、関係を盤石にします。", "ECR|IDR": "熱量と距離感、両方の初期設定が大きく違う組み合わせです。犬は近づきたいのに、オオカミは引いてしまう。その繰り返しが「追う・逃げる」の形になると消耗します。ただし、犬がオオカミの沈黙を「拒絶ではない」と理解し、オオカミが距離の理由を言葉にできれば、情熱と落ち着きを併せ持つ強い関係に変わります。工夫次第で化ける、伸びしろの大きい相性です。", "ICS|ICS": "一途同士の愛情は深いのですが、両方とも受け身で表現が控えめなため、気持ちの確認が不足しがちです。「言わなくても分かるはず」が積み重なると、静かなすれ違いが起きます。月に一度、近況と気持ちを話す時間を決めておくなど、小さな仕組み化が効きます。"};
+const CHARS={"ECR": "<svg viewBox=\"0 0 120 120\" role=\"img\"><ellipse cx=\"26\" cy=\"44\" rx=\"9\" ry=\"21\" fill=\"#c97f3d\" transform=\"rotate(13 26 44)\"/><ellipse cx=\"94\" cy=\"44\" rx=\"9\" ry=\"21\" fill=\"#c97f3d\" transform=\"rotate(-13 94 44)\"/><path d=\"M84 100 q15 -5 14 -18\" stroke=\"#c97f3d\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#e8a85c\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#e8a85c\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#e8a85c\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#e8a85c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#e8a85c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#ffe9dd\"/><ellipse cx=\"60\" cy=\"60\" rx=\"14\" ry=\"10.5\" fill=\"#fff6ec\"/><circle cx=\"49\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><ellipse cx=\"60\" cy=\"55\" rx=\"4.5\" ry=\"3.2\" fill=\"#4a3a44\"/><path d=\"M60 58 v3 M60 61 q-4 4 -8 1 M60 61 q4 4 8 1\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M57 66 q3 6 6 0 q-0.5 6 -3 6 q-2.5 0 -3 -6\" fill=\"#f28ba8\"/></svg>", "ECS": "<svg viewBox=\"0 0 120 120\" role=\"img\"><ellipse cx=\"46\" cy=\"13\" rx=\"7.5\" ry=\"20\" fill=\"#f6ece1\"/><ellipse cx=\"74\" cy=\"13\" rx=\"7.5\" ry=\"20\" fill=\"#f6ece1\"/><ellipse cx=\"46\" cy=\"14\" rx=\"3.5\" ry=\"14\" fill=\"#f2c9cf\"/><ellipse cx=\"74\" cy=\"14\" rx=\"3.5\" ry=\"14\" fill=\"#f2c9cf\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#f6ece1\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#f6ece1\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#f6ece1\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#f6ece1\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#f6ece1\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#f6ece1\"/><circle cx=\"85\" cy=\"28\" r=\"4.6\" fill=\"#f06292\"/><circle cx=\"79\" cy=\"24\" r=\"3.8\" fill=\"#ff8fb3\"/><circle cx=\"91\" cy=\"24\" r=\"3.8\" fill=\"#ff8fb3\"/><circle cx=\"85\" cy=\"21\" r=\"3.4\" fill=\"#ffb3c9\"/><circle cx=\"49\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"60\" cy=\"57\" r=\"2.6\" fill=\"#e8a0a8\"/><path d=\"M55 61 q5 4 10 0\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"57.2\" y=\"63.5\" width=\"5.6\" height=\"6\" rx=\"1.4\" fill=\"#ffffff\" stroke=\"#d9c8bd\" stroke-width=\"1\"/><circle cx=\"38\" cy=\"60\" r=\"5\" fill=\"#ffb7c5\" opacity=\".65\"/><circle cx=\"82\" cy=\"60\" r=\"5\" fill=\"#ffb7c5\" opacity=\".65\"/></svg>", "EDR": "<svg viewBox=\"0 0 120 120\" role=\"img\"><circle cx=\"36\" cy=\"24\" r=\"10.5\" fill=\"#f59e4c\"/><circle cx=\"84\" cy=\"24\" r=\"10.5\" fill=\"#f59e4c\"/><circle cx=\"36\" cy=\"24\" r=\"5\" fill=\"#fbe3d0\"/><circle cx=\"84\" cy=\"24\" r=\"5\" fill=\"#fbe3d0\"/><path d=\"M86 100 q15 -6 13 -20\" stroke=\"#f59e4c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#f59e4c\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#f59e4c\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#f59e4c\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#f59e4c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#f59e4c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#f59e4c\"/><path d=\"M48 19 v9 M60 16 v10 M72 19 v9\" stroke=\"#d97c2b\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M27 46 l8 3 M27 58 l8 -2 M93 46 l-8 3 M93 58 l-8 -2\" stroke=\"#d97c2b\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"61\" rx=\"15\" ry=\"11\" fill=\"#fff3e2\"/><circle cx=\"49\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><ellipse cx=\"60\" cy=\"56\" rx=\"4.2\" ry=\"3\" fill=\"#8a4b3a\"/><path d=\"M54 64 q3 3 6 0 q3 -3 6 0\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "EDS": "<svg viewBox=\"0 0 120 120\" role=\"img\"><path d=\"M50 102 l-9 15 l11 -4 z\" fill=\"#46648c\"/><path d=\"M70 102 l9 15 l-11 -4 z\" fill=\"#46648c\"/><path d=\"M38 66 Q18 70 14 84 Q30 84 42 76 Z\" fill=\"#3a5578\"/><path d=\"M82 66 Q102 70 106 84 Q90 84 78 76 Z\" fill=\"#3a5578\"/><ellipse cx=\"60\" cy=\"80\" rx=\"27\" ry=\"30\" fill=\"#46648c\"/><ellipse cx=\"60\" cy=\"88\" rx=\"16.5\" ry=\"20\" fill=\"#fdf6ec\"/><circle cx=\"60\" cy=\"40\" r=\"25\" fill=\"#46648c\"/><path d=\"M42 52 q18 10 36 0 q-6 10 -18 10 q-12 0 -18 -10\" fill=\"#fdf6ec\"/><path d=\"M47 47 q13 6 26 0 q-3 6 -13 6 q-10 0 -13 -6\" fill=\"#b7492f\" opacity=\".8\"/><circle cx=\"50\" cy=\"38\" r=\"3.4\" fill=\"#2e2a33\"/><circle cx=\"70\" cy=\"38\" r=\"3.4\" fill=\"#2e2a33\"/><path d=\"M60 44 l-5.5 6 h11 z\" fill=\"#f2a93b\"/><circle cx=\"41\" cy=\"46\" r=\"4\" fill=\"#ffb7c5\" opacity=\".55\"/><circle cx=\"79\" cy=\"46\" r=\"4\" fill=\"#ffb7c5\" opacity=\".55\"/></svg>", "ICR": "<svg viewBox=\"0 0 120 120\" role=\"img\"><circle cx=\"37\" cy=\"25\" r=\"11\" fill=\"#a1785c\"/><circle cx=\"83\" cy=\"25\" r=\"11\" fill=\"#a1785c\"/><circle cx=\"37\" cy=\"25\" r=\"5\" fill=\"#c9a184\"/><circle cx=\"83\" cy=\"25\" r=\"5\" fill=\"#c9a184\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#a1785c\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#a1785c\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#a1785c\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#a1785c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#a1785c\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#a1785c\"/><ellipse cx=\"60\" cy=\"61\" rx=\"15\" ry=\"11\" fill=\"#e3cbb6\"/><circle cx=\"49\" cy=\"44\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"44\" r=\"3.2\" fill=\"#4a3a44\"/><ellipse cx=\"60\" cy=\"56\" rx=\"4.2\" ry=\"3\" fill=\"#4a3a44\"/><path d=\"M55 64 q5 4 10 0\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M90 88 h15 l-1.8 15 a4 4 0 0 1 -4 3.6 h-3.4 a4 4 0 0 1 -4 -3.6 z\" fill=\"#c98a4b\"/><path d=\"M90 88 h15 q-1 5 -7.5 5 q-6.5 0 -7.5 -5\" fill=\"#f2b13c\"/></svg>", "ICS": "<svg viewBox=\"0 0 120 120\" role=\"img\"><ellipse cx=\"48\" cy=\"110\" rx=\"9\" ry=\"4\" fill=\"#f2a93b\"/><ellipse cx=\"72\" cy=\"110\" rx=\"9\" ry=\"4\" fill=\"#f2a93b\"/><path d=\"M35 66 q-11 10 -5 24 q9 -7 11 -18 z\" fill=\"#46536b\"/><path d=\"M85 66 q11 10 5 24 q-9 -7 -11 -18 z\" fill=\"#46536b\"/><ellipse cx=\"60\" cy=\"76\" rx=\"28\" ry=\"33\" fill=\"#46536b\"/><ellipse cx=\"60\" cy=\"84\" rx=\"17\" ry=\"23\" fill=\"#ffffff\"/><circle cx=\"60\" cy=\"38\" r=\"24\" fill=\"#46536b\"/><ellipse cx=\"60\" cy=\"42\" rx=\"16\" ry=\"14.5\" fill=\"#ffffff\"/><circle cx=\"49\" cy=\"38\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"38\" r=\"3.2\" fill=\"#4a3a44\"/><path d=\"M60 45 l-6 5.5 h12 z\" fill=\"#f2a93b\"/><path d=\"M56 55 q4 3 8 0\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"48\" r=\"4\" fill=\"#ffb7c5\" opacity=\".6\"/><circle cx=\"80\" cy=\"48\" r=\"4\" fill=\"#ffb7c5\" opacity=\".6\"/></svg>", "IDR": "<svg viewBox=\"0 0 120 120\" role=\"img\"><path d=\"M33 32 q-5 -21 6 -23 q9 -1 11 16 z\" fill=\"#8d99ae\"/><path d=\"M87 32 q5 -21 -6 -23 q-9 -1 -11 16 z\" fill=\"#8d99ae\"/><path d=\"M36 27 q-2 -12 4 -13 q5 0 6 10 z\" fill=\"#dfe5ee\"/><path d=\"M84 27 q2 -12 -4 -13 q-5 0 -6 10 z\" fill=\"#dfe5ee\"/><path d=\"M86 100 q15 -6 13 -20\" stroke=\"#8d99ae\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#8d99ae\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#8d99ae\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#8d99ae\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#8d99ae\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#8d99ae\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#8d99ae\"/><path d=\"M26 50 l-8 5 l8 5 z\" fill=\"#8d99ae\"/><path d=\"M94 50 l8 5 l-8 5 z\" fill=\"#8d99ae\"/><ellipse cx=\"60\" cy=\"61\" rx=\"14.5\" ry=\"10.5\" fill=\"#dfe5ee\"/><circle cx=\"49\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><circle cx=\"71\" cy=\"50\" r=\"3.2\" fill=\"#4a3a44\"/><ellipse cx=\"60\" cy=\"56\" rx=\"4.2\" ry=\"3\" fill=\"#4a3a44\"/><path d=\"M55 65 q5 3 10 0\" stroke=\"#4a3a44\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "IDS": "<svg viewBox=\"0 0 120 120\" role=\"img\"><path d=\"M35 26 q-3 -16 8 -16 q6 1 6 13 z\" fill=\"#8a6248\"/><path d=\"M85 26 q3 -16 -8 -16 q-6 1 -6 13 z\" fill=\"#8a6248\"/><ellipse cx=\"50\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#8a6248\"/><ellipse cx=\"70\" cy=\"107\" rx=\"7\" ry=\"5\" fill=\"#8a6248\"/><path d=\"M44 106 Q44 78 60 78 Q76 78 76 106 Z\" fill=\"#8a6248\"/><path d=\"M45 90 q-10 4 -12 11\" stroke=\"#8a6248\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M75 90 q10 4 12 11\" stroke=\"#8a6248\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"93\" rx=\"13\" ry=\"10\" fill=\"#c9a184\"/><path d=\"M52 90 q3 3 6 0 M62 90 q3 3 6 0 M57 97 q3 3 6 0\" stroke=\"#8a6248\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"34\" fill=\"#8a6248\"/><circle cx=\"46\" cy=\"48\" r=\"12.5\" fill=\"#efe3d0\"/><circle cx=\"74\" cy=\"48\" r=\"12.5\" fill=\"#efe3d0\"/><circle cx=\"46\" cy=\"48\" r=\"4.6\" fill=\"#4a3a44\"/><circle cx=\"74\" cy=\"48\" r=\"4.6\" fill=\"#4a3a44\"/><path d=\"M60 56 l-5 6 l5 5 l5 -5 z\" fill=\"#f2a93b\"/><path d=\"M36 33 q9 -6 19 -1 M65 32 q10 -5 19 1\" stroke=\"#6f4c33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>"};
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0});};
+function codeDisp(code){return code.split("").join("・");}
+
+/* ================= 招待(?p=)・結果リンク(?r=) ================= */
+function getParamCode(k){
+const v=new URLSearchParams(location.search).get(k);
+return (v&&TYPES[v])?v:null;
+}
+const partnerKey=getParamCode("p");
+const viewKey=getParamCode("r");
+
+/* ================= 質問フロー ================= */
+let idx=0;
+const answers=[]; // true=A
+function renderQ(){
+const q=QUESTIONS[idx];
+$("groupBadge").textContent=AXES[q.g].gname;
+$("qnum").textContent="Q"+(idx+1);
+$("qtext").textContent=q.q;
+$("optA").textContent=q.a;
+$("optB").textContent=q.b;
+$("count").textContent=(idx+1)+" / "+QUESTIONS.length;
+$("fill").style.width=(idx/QUESTIONS.length*100)+"%";
+$("back").hidden=(idx===0);
+}
+function answer(isA){
+answers.push(isA);
+idx++;
+if(idx<QUESTIONS.length){renderQ();}
+else{showResult();}
+}
+function goBack(){
+if(idx===0)return;
+idx--;answers.pop();renderQ();
+}
+/* 軸ごとの集計。同点(4対4)の場合は後半4問(各グループの問5〜8)の多数派で決め、
+それでも同点なら先の記号を採用する。同点だった軸は「もう一つの顔」の表示に使う。 */
+function calcResult(){
+const syms=[];const tiedAxes=[];const counts=[];
+AXES.forEach((ax,g)=>{
+const qs=QUESTIONS.map((q,i)=>({q,i})).filter(x=>x.q.g===g);
+const cntFirst=qs.filter(x=>(answers[x.i]?(x.q.s===ax.pair[0]):(x.q.s!==ax.pair[0]))).length;
+counts.push(cntFirst);
+let win;
+if(cntFirst>4){win=ax.pair[0];}
+else if(cntFirst<4){win=ax.pair[1];}
+else{
+tiedAxes.push(g);
+const late=qs.slice(4);
+const lateFirst=late.filter(x=>(answers[x.i]?(x.q.s===ax.pair[0]):(x.q.s!==ax.pair[0]))).length;
+win=lateFirst>=2?ax.pair[0]:ax.pair[1];
+}
+syms.push(win);
+});
+return {code:syms.join(""),tiedAxes,counts};
+}
+
+/* ================= 結果表示 ================= */
+let myKey=null;
+function fillResult(code,counts,tiedAxes,viewMode){
+const t=TYPES[code];
+myKey=code;
+window._myKey=code;
+$("rChara").innerHTML=CHARS[code]||"";
+$("rCode").textContent=codeDisp(code);
+$("rName").textContent=t.name;
+$("rCatch").textContent="「"+t.catch+"」";
+$("rKw").innerHTML=t.kw.map(k=>"<span>"+k+"</span>").join("");
+$("rFeature").textContent=t.feature;
+$("rAffH").textContent="まず肯定します ― "+t.affTitle;
+$("rAffirm").textContent=t.affirm;
+$("rCompat").textContent=t.compat;
+/* 本への導線 */
+$("bookH").textContent="あなたのタイプ「"+t.name+"」を、もっと使いこなす";
+$("bookHook").textContent=t.hook;
+$("bookText").textContent="診断おつかれさまでした。あなたのタイプは「"+t.name+"」でしたね。本『恋愛タイプ診断 24問』では、このタイプについて「相手との距離の取り方」「そのまま送れるLINE文例」「言ってはいけないNGな一言」まで、1章まるごと使って解説しています。気になる相手のタイプの章と読み合わせると、二人のすれ違いの理由が見えてきます。";
+/* 3軸バー */
+const ax=$("axes");ax.innerHTML="";
+if(viewMode){$("axesSec").hidden=true;}
+else{
+$("axesSec").hidden=false;
+AXES.forEach((a,g)=>{
+const firstCnt=counts[g];
+const firstPct=Math.round(firstCnt/8*100);
+const leadFirst=code[g]===a.pair[0];
+const leadPct=leadFirst?firstPct:100-firstPct;
+const el=document.createElement("div");
+el.className="axis";
+el.innerHTML=
+'<div class="gname">'+a.gname+'</div>'+
+'<div class="labels"><span class="'+(leadFirst?"lead":"")+'">'+a.pair[0]+" "+a.left+'</span><span class="'+(!leadFirst?"lead":"")+'">'+a.right+" "+a.pair[1]+'</span></div>'+
+'<div class="track"><div class="val"></div></div>'+
+'<div class="pct">'+(leadFirst?a.left+" "+leadPct:a.right+" "+leadPct)+'%</div>';
+ax.appendChild(el);
+requestAnimationFrame(()=>{const v=el.querySelector(".val");v.style.width=leadPct+"%";v.style.marginLeft=leadFirst?"0":"auto";});
+});
+}
+/* 同点軸: もう一つの顔 */
+const tb=$("tieBox");
+if(tiedAxes&&tiedAxes.length){
+let alt=code.split("");
+tiedAxes.forEach(g=>{alt[g]=alt[g]===AXES[g].pair[0]?AXES[g].pair[1]:AXES[g].pair[0];});
+const altCode=alt.join("");
+const altT=TYPES[altCode];
+tb.innerHTML="今回は<b>"+tiedAxes.map(g=>AXES[g].gname).join("・")+"</b>の軸が同点でした。本の診断では、同点の軸は「どちらも持っている」と考えます。記号を入れ替えた<b>「"+altT.name+"」</b>も、あなたの“もう一つの顔”として読んでみてください。<br><a href=\"/type24-"+altT.slug+".html\" style=\"color:#a9853f;font-weight:700\">「"+altT.name+"」の解説を見る →</a>";
+tb.hidden=false;
+}else{tb.hidden=true;}
+/* 相性チェックのセレクト初期化 */
+const opts=ORDER.map(c=>'<option value="'+c+'">'+TYPES[c].name+'</option>').join("");
+$("selMe").innerHTML=opts;$("selYou").innerHTML=opts;
+$("selMe").value=code;
+$("selYou").value=partnerKey||(code==="ECR"?"ECS":"ECR");
+renderCompat();
+if(partnerKey){
+$("selYou").value=partnerKey;
+renderCompat();
+$("resultOrder").insertBefore($("compatCard"),$("bookCard"));
+$("deliverTitle").textContent="— ふたりの相性診断書 —";
+}
+/* シェア文 */
+const resultUrl="https://lovegram.jp/lovetype24.html?r="+code;
+window._resultText="私の恋愛タイプはでした"+t.emoji+"\n「"+t.catch+"」\n"+codeDisp(code)+" / キーワード:"+t.kw.join("・")+"\nあなたの恋愛タイプは? #ラブグラム #恋愛タイプ診断\n"+resultUrl;
+$("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(window._resultText);
+}
+function showResult(){
+const r=calcResult();
+fillResult(r.code,r.counts,r.tiedAxes,false);
+show("scr-r");
+history.replaceState(null,"","#result");
+}
+
+/* ================= 相性チェック ================= */
+function renderCompat(){
+const me=$("selMe").value,you=$("selYou").value;
+if(!TYPES[me]||!TYPES[you])return;
+const sym=MATRIX[ORDER.indexOf(me)][ORDER.indexOf(you)];
+$("cMe").innerHTML=CHARS[me];
+$("cYou").innerHTML=CHARS[you];
+$("cNames").textContent=TYPES[me].name+" × "+TYPES[you].name;
+$("cSym").textContent=sym;
+$("cMeaning").textContent=SYM_MEANING[sym];
+const fkey=[me,you].sort().join("|");
+if(FEATURED[fkey]){$("cNote").textContent=FEATURED[fkey];$("cNote").hidden=false;}
+else{$("cNote").hidden=true;}
+$("compatResult").hidden=false;
+}
+$("selMe").addEventListener("change",renderCompat);
+$("selYou").addEventListener("change",renderCompat);
+
+/* ================= シェア ================= */
+async function inviteShare(){
+const myKey2=window._myKey;
+const url="https://lovegram.jp/lovetype24.html?p="+myKey2;
+const text="私の恋愛タイプは「"+TYPES[myKey2].name+"」でした🌸\nこのリンクから診断すると、私との相性がわかるよ💗\n"+url;
+if(navigator.share){try{await navigator.share({text});return;}catch(e){}}
+try{await navigator.clipboard.writeText(text);alert("招待メッセージをコピーしました。LINEやDMに貼り付けて送ってね!");}
+catch(e){alert(text);}
+}
+async function shareResult(){
+const text=window._resultText||"ラブグラム|恋愛タイプ診断 24問 https://lovegram.jp/lovetype24.html";
+if(navigator.share){
+try{await navigator.share({text});return;}catch(e){/* cancelled */}
+}
+try{await navigator.clipboard.writeText(text);alert("結果をコピーしました。SNSに貼り付けてシェアできます!");}
+catch(e){alert(text);}
+}
+/* ================= シェア画像の自動生成(Canvas) ================= */
+function svgToImage(svgMarkup){
+return new Promise((resolve,reject)=>{
+const img=new Image();
+const svg64=btoa(unescape(encodeURIComponent(svgMarkup)));
+img.onload=()=>resolve(img);
+img.onerror=reject;
+img.src="data:image/svg+xml;base64,"+svg64;
+});
+}
+function roundRect(ctx,x,y,w,h,r){
+ctx.beginPath();
+ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+async function buildShareImage(code){
+const t=TYPES[code];
+const W=1080,H=1080;
+const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+const ctx=cv.getContext("2d");
+const grad=ctx.createLinearGradient(0,0,W,H);
+grad.addColorStop(0,"#fffaf9");grad.addColorStop(1,"#ffeef2");
+ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ctx.fillStyle="rgba(255,183,197,.25)";
+ctx.beginPath();ctx.ellipse(W*0.85,H*0.05,340,260,0,0,7);ctx.fill();
+const cx0=60,cy0=120,cw=W-120,ch=840;
+ctx.fillStyle="#ffffff";
+roundRect(ctx,cx0,cy0,cw,ch,26);ctx.fill();
+ctx.strokeStyle="#f3d9e2";ctx.lineWidth=2;
+roundRect(ctx,cx0,cy0,cw,ch,26);ctx.stroke();
+ctx.fillStyle="#f06292";ctx.fillRect(cx0,cy0,cw,8);
+ctx.textAlign="center";
+ctx.fillStyle="#c9a05a";ctx.font="600 28px 'Zen Kaku Gothic New',sans-serif";
+ctx.fillText("L O V E G R A M",W/2,cy0+56);
+ctx.fillStyle="#c9a05a";ctx.font="700 60px serif";
+ctx.fillText(codeDisp(code),W/2,cy0+128);
+try{
+const img=await svgToImage(CHARS[code]);
+ctx.drawImage(img,W/2-130,cy0+150,260,260);
+}catch(e){}
+ctx.fillStyle="#f06292";ctx.font="700 52px serif";
+ctx.fillText(t.name,W/2,cy0+478);
+ctx.fillStyle="#c9a05a";ctx.font="400 27px 'Zen Kaku Gothic New',sans-serif";
+ctx.fillText("「"+t.catch+"」",W/2,cy0+524);
+ctx.fillStyle="#ffe4ec";
+roundRect(ctx,cx0+90,cy0+566,cw-180,86,14);ctx.fill();
+ctx.fillStyle="#9b8a93";ctx.font="400 25px 'Zen Kaku Gothic New',sans-serif";
+ctx.fillText("キーワード",W/2,cy0+600);
+ctx.fillStyle="#f06292";ctx.font="700 30px 'Zen Kaku Gothic New',sans-serif";
+ctx.fillText(t.kw.join(" ・ "),W/2,cy0+638);
+ctx.fillStyle="#f06292";
+roundRect(ctx,cx0+40,cy0+ch-96,cw-80,64,14);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.font="700 28px 'Zen Kaku Gothic New',sans-serif";
+ctx.fillText("lovegram.jp で診断してみる",W/2,cy0+ch-54);
+return cv;
+}
+async function shareImageResult(){
+const key=window._myKey;
+const btn=$("shareImg");const orig=btn.textContent;
+btn.textContent="画像を作成中…";btn.disabled=true;
+try{
+const cv=await buildShareImage(key);
+const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
+const file=new File([blob],"lovegram-result24.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],text:(window._resultText||"")});
+}else{
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");a.href=url;a.download="lovegram-result24.png";a.click();
+URL.revokeObjectURL(url);
+alert("画像を保存しました。SNSに投稿する際に添付してください!");
+}
+}catch(e){alert("画像の作成に失敗しました。テキストシェアをご利用ください。");}
+finally{btn.textContent=orig;btn.disabled=false;}
+}
+
+/* ================= イベント ================= */
+function reset(){
+idx=0;answers.length=0;
+renderQ();show("scr-q");
+}
+$("start").addEventListener("click",()=>{idx=0;answers.length=0;renderQ();show("scr-q");});
+$("back").addEventListener("click",goBack);
+$("optA").addEventListener("click",()=>answer(true));
+$("optB").addEventListener("click",()=>answer(false));
+$("share").addEventListener("click",shareResult);
+$("shareImg").addEventListener("click",shareImageResult);
+$("invite").addEventListener("click",inviteShare);
+$("retry").addEventListener("click",reset);
+$("minis").innerHTML=["ECR","ECS","EDR","ICS"].map(k=>CHARS[k]).join("");
+if(partnerKey){
+$("normalHero").hidden=true;
+$("inviteHero").hidden=false;
+$("inviterChara").innerHTML=CHARS[partnerKey];
+$("inviterName").textContent=TYPES[partnerKey].name+"さん";
+$("start").textContent="相性診断をはじめる(無料・約3分)";
+document.title="相性診断のご招待|ラブグラム";
+}
+if(viewKey){
+fillResult(viewKey,null,null,true);
+$("retry").textContent="あなたも診断してみる(無料・約3分)";
+show("scr-r");
+}
+</script>
+</body>
+</html>
