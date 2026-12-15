@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B8HK63MTRE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-B8HK63MTRE');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>恋愛タイプ診断 24問8つの動物タイプでわかる、あなたの「好きのカタチ」|ラブグラム</title>
@@ -467,6 +475,7 @@ $("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(win
 function showResult(){
 const r=calcResult();
 fillResult(r.code,r.counts,r.tiedAxes,false);
+gtag('event','diagnosis_complete',{result_type:r.code});
 show("scr-r");
 history.replaceState(null,"","#result");
 }
@@ -491,6 +500,7 @@ $("selYou").addEventListener("change",renderCompat);
 
 /* ================= シェア ================= */
 async function inviteShare(){
+gtag('event','share_click',{method:'invite'});
 const myKey2=window._myKey;
 const url="https://lovegram.jp/lovetype24.html?p="+myKey2;
 const text="私の恋愛タイプは「"+TYPES[myKey2].name+"」でした🌸\nこのリンクから診断すると、私との相性がわかるよ💗\n"+url;
@@ -499,6 +509,7 @@ try{await navigator.clipboard.writeText(text);alert("招待メッセージをコ
 catch(e){alert(text);}
 }
 async function shareResult(){
+gtag('event','share_click',{method:'text'});
 const text=window._resultText||"ラブグラム|恋愛タイプ診断 24問 https://lovegram.jp/lovetype24.html";
 if(navigator.share){
 try{await navigator.share({text});return;}catch(e){/* cancelled */}
@@ -563,6 +574,7 @@ ctx.fillText("lovegram.jp で診断してみる",W/2,cy0+ch-54);
 return cv;
 }
 async function shareImageResult(){
+gtag('event','share_click',{method:'image'});
 const key=window._myKey;
 const btn=$("shareImg");const orig=btn.textContent;
 btn.textContent="画像を作成中…";btn.disabled=true;
@@ -584,10 +596,11 @@ finally{btn.textContent=orig;btn.disabled=false;}
 
 /* ================= イベント ================= */
 function reset(){
+gtag('event','diagnosis_start',{source:'retry'});
 idx=0;answers.length=0;
 renderQ();show("scr-q");
 }
-$("start").addEventListener("click",()=>{idx=0;answers.length=0;renderQ();show("scr-q");});
+$("start").addEventListener("click",()=>{gtag('event','diagnosis_start');idx=0;answers.length=0;renderQ();show("scr-q");});
 $("back").addEventListener("click",goBack);
 $("optA").addEventListener("click",()=>answer(true));
 $("optB").addEventListener("click",()=>answer(false));
@@ -595,6 +608,8 @@ $("share").addEventListener("click",shareResult);
 $("shareImg").addEventListener("click",shareImageResult);
 $("invite").addEventListener("click",inviteShare);
 $("retry").addEventListener("click",reset);
+$("shareX").addEventListener("click",()=>gtag('event','share_click',{method:'x'}));
+document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click')));
 $("minis").innerHTML=["ECR","ECS","EDR","ICS"].map(k=>CHARS[k]).join("");
 if(partnerKey){
 $("normalHero").hidden=true;
