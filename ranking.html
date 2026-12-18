@@ -11,8 +11,8 @@ gtag('config', 'G-B8HK63MTRE');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>恋愛タイプ診断 相性ランキング完全版|16タイプの最強カップル・要注意ペア|ラブグラム</title>
-<meta name="description" content="恋愛タイプ診断16タイプ、全120通りの相性をランキング形式で完全公開。最強カップルTOP10と要注意ペアワースト10を解説します。">
+<title>恋愛タイプ ランキング【無料】相性ランキング完全版|16タイプの最強カップル・要注意ペア|ラブグラム</title>
+<meta name="description" content="恋愛タイプ診断16タイプ、全120通りの相性をランキング形式で完全公開。最強カップルTOP10と要注意ペアワースト10。あなたと気になる人の組み合わせは何位？">
 <meta property="og:title" content="恋愛タイプ相性ランキング完全版|ラブグラム">
 <meta property="og:description" content="16タイプ・全120通りの相性をランキングで公開。最強カップルは?">
 <meta property="og:type" content="article">
@@ -65,7 +65,7 @@ footer a{color:inherit}
 <p class="brand"><a href="/">LOVEGRAM</a></p>
 <div class="card">
 <h1>恋愛タイプ相性ランキング<br>完全版【全120通り】</h1>
-<p class="lead">16タイプ・全120通りの組み合わせを徹底比較。最強カップルと要注意ペアを一挙公開します。</p>
+<p class="lead">16タイプ・全120通りの組み合わせを徹底比較。最強カップルと要注意ペアを一挙公開します。あなたと気になる人の組み合わせは何位でしたか？結果をシェアして、相手にも聞いてみてください。</p>
 
 <div class="toc">
 <p>この記事の内容</p>
@@ -76,6 +76,14 @@ footer a{color:inherit}
 </div>
 
 <p>ラブグラムの<a href="/lovetype.html">恋愛タイプ診断</a>は16タイプあり、2人の組み合わせは全部で120通り。今回、すべてのペアの相性スコアを算出し、ランキング化しました。あなたと気になる人の組み合わせは何位か、探してみてください。</p>
+
+
+<div class="toc" style="text-align:center">
+<p>💌 このランキングをシェアする</p>
+<button id="rankShare" style="display:inline-block;background:linear-gradient(135deg,var(--sakura),#ff8fb3);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;margin:6px">シェアする</button>
+<button id="rankCopy" style="display:inline-block;background:#fff;color:var(--sakura);border:2px solid var(--sakura);border-radius:999px;padding:10px 24px;font:inherit;font-weight:700;cursor:pointer;margin:6px">文をコピーする</button>
+<p style="font-size:13px;color:var(--muted)">順位は優劣ではなく個性の組み合わせです。低いペアほど、違いを知るヒントになります。</p>
+</div>
 
 <h2 id="best">💗 相性最強カップル TOP10</h2>
 <div class="rank-item">
@@ -271,9 +279,28 @@ A. はい。<a href="/lovetype.html">恋愛タイプ診断</a>を受けると、
 <p><b>Q. 相性が低いタイプと付き合うとうまくいきませんか?</b><br>
 A. そんなことはありません。このランキングはあくまでエンタメ目的の参考値です。実際の相性は、タイプよりもお互いの理解と歩み寄りで決まります。</p>
 </div>
-<a class="btn" href="/lovetype.html">自分のタイプを診断してみる(無料)</a>
+<a class="btn" href="/lovetype24.html" id="rankDiagCta">恋愛タイプ診断24問で自分のタイプを見る(無料)</a>
+<a class="sub" href="/gift.html?utm_source=ranking&utm_medium=bottom" id="rankGiftCta">無料特典「送れる言葉」文例集を受け取る</a>
+<a class="sub" href="/nante-okuru.html">返信に迷ったら「なんて送る？診断」</a>
 <a class="sub" href="/type-list.html">16タイプの一覧を見る</a>
 <footer><a href="/privacy.html">プライバシーポリシー</a><br>© LOVEGRAM — lovegram.jp</footer>
 </div>
+<script>
+var RANK_TEXT='恋愛タイプ相性ランキング完全版💗 16タイプ・全120通りの中で、あなたと気になる人の組み合わせは何位？';
+var RANK_URL='https://www.lovegram.jp/ranking.html';
+document.getElementById('rankShare').onclick=function(){
+ if(window.gtag)gtag("event","share_click",{diagnosis:"ranking",method:"share"});
+ if(navigator.share){navigator.share({text:RANK_TEXT,url:RANK_URL}).catch(function(){});}
+ else{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(RANK_TEXT)+'&url='+encodeURIComponent(RANK_URL),'_blank');}
+};
+document.getElementById('rankCopy').onclick=function(){
+ var btn=this;
+ if(window.gtag)gtag("event","share_click",{diagnosis:"ranking",method:"copy"});
+ var t=RANK_TEXT+' '+RANK_URL;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){btn.textContent='コピーしました';});}
+};
+document.getElementById('rankGiftCta').onclick=function(){if(window.gtag)gtag("event","gift_cta_click",{source:"ranking_bottom"});};
+document.getElementById('rankDiagCta').onclick=function(){if(window.gtag)gtag("event","cta_click",{source:"ranking_bottom",target:"lovetype24"});};
+</script>
 </body>
 </html>
