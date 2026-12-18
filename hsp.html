@@ -171,7 +171,9 @@ footer a{color:inherit}
     <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
     <button class="btn ghost" id="share">結果をテキストでシェアする</button>
     <button class="btn ghost" id="retry">もう一度チェックする</button>
-    <a class="cross" href="/lovetype.html">🌸 恋愛タイプ診断(16タイプ)はこちら</a>
+    <a class="cross" id="giftCta" href="/gift.html?utm_source=hsp&utm_medium=result">🎁 疲れない距離の取り方「送れる言葉」文例集【無料】</a>
+    <a class="cross" href="/lovetype24.html">🌸 恋愛タイプ診断24問（相性チェックつき）はこちら</a>
+    <a class="cross" href="/miari.html">💗 あの人の脈あり診断はこちら</a>
     <p class="note">この結果は医療的な診断ではありません。HSP・HSS・HSEは学術的に確立した診断名ではなく、気質を理解するための通称です。繊細さ偏差値・希少度は楽しむための演出で、実際の統計値ではありません。日常生活に支障を感じるほどのつらさがある場合は、専門家(医師・カウンセラー)への相談をおすすめします。</p>
   </section>
 
@@ -407,23 +409,26 @@ function showResult(){
       el.querySelector(".val").style.marginLeft=leadRight?"auto":"0";});
   });
   show("scr-r");
+  if(window.gtag)gtag("event","diagnosis_complete",{diagnosis:"hsp",page:"hsp",result_type:key,result_name:t.name});
   window._resultText="HSP気質チェックの結果は「"+t.name+"」("+t.tag+")🌿\n繊細さ偏差値"+devClamped+"・全体の約"+RARITY[key]+"%のタイプでした\nあなたはHSP?HSS型HSP?→ https://lovegram.jp/hsp.html\n#HSP診断 #HSS型HSP #繊細さん";
   window._shareData=[t.name,t.tag,CHARS[key],RARITY[key],devClamped];
 }
 async function shareResult(){
+  if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp",method:"text"});
   const text=window._resultText||"HSP気質チェック https://lovegram.jp/hsp.html";
   if(navigator.share){try{await navigator.share({text});return;}catch(e){}}
   try{await navigator.clipboard.writeText(text);alert("結果をコピーしました。SNSに貼り付けてシェアできます!");}
   catch(e){alert(text);}
 }
 function reset(){idx=0;answers.length=0;Object.keys(score).forEach(k=>score[k]=0);renderQ();show("scr-q");}
-$("start").addEventListener("click",()=>{renderQ();show("scr-q");});
+$("start").addEventListener("click",()=>{if(window.gtag)gtag("event","diagnosis_start",{diagnosis:"hsp",page:"hsp"});renderQ();show("scr-q");});
 $("opt0").addEventListener("click",()=>answer(0));
 $("opt1").addEventListener("click",()=>answer(1));
 $("opt2").addEventListener("click",()=>answer(2));
 $("back").addEventListener("click",goBack);
 $("share").addEventListener("click",shareResult);
-$("shareImg").addEventListener("click",()=>shareImageResult(...window._shareData));
+$("shareImg").addEventListener("click",()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp",method:"image"});shareImageResult(...window._shareData);});
+$("giftCta").addEventListener("click",()=>{if(window.gtag)gtag("event","gift_cta_click",{diagnosis:"hsp",page:"hsp"});});
 $("retry").addEventListener("click",reset);
 </script>
 </body>
