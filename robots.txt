@@ -1,5 +1,29 @@
 User-agent: *
 Allow: /
-Disallow: /privacy.html
 
-Sitemap: https://lovegram.jp/sitemap.xml
+# AI search / answer crawlers are welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.lovegram.jp/sitemap.xml

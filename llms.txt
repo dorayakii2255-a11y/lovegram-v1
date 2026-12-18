@@ -1,0 +1,48 @@
+# ラブグラム (LOVEGRAM)
+
+> 恋愛・性格・HSP・特性の自己理解診断を、無料・登録不要で受けられる日本語の診断メディア。運営はラブグラム編集部。診断の回答処理はブラウザ内で完結し、サーバーに送信・保存されない。HSP・ADHD・ASDに関するページは傾向の目安を知るセルフチェックであり、医学的な診断ではない。
+
+## 主要な診断
+
+- [恋愛タイプ診断 24問](https://www.lovegram.jp/lovetype24.html): 24問で恋愛傾向を8つの動物タイプで診断し、相性チェックもできる無料診断。 24問・約3分・無料・登録不要。
+- [脈あり診断](https://www.lovegram.jp/miari.html): 12問で気になる相手の脈ありサインをチェックする無料診断。結果は断定ではなく脈の温度の目安。 12問・約2分・無料・登録不要。
+- [愛着スタイル診断](https://www.lovegram.jp/attachment.html): 12問で恋愛における距離感の傾向（安定・不安・回避・恐れ回避）を知る無料診断。 12問・約2分・無料・登録不要。
+- [HSP診断](https://www.lovegram.jp/hsp.html): 18問で繊細さ・刺激追求・社交エネルギーの3軸からHSP気質のタイプを知る無料セルフチェック。 18問・約3分・無料・登録不要。
+- [HSP恋愛診断](https://www.lovegram.jp/hsp-love.html): 12問で繊細さんの恋愛タイプを知る無料診断。 12問・約2分・無料・登録不要。
+- [HSP仕事診断](https://www.lovegram.jp/hsp-work.html): 12問で職場で疲れやすいポイントと疲れにくい働き方のヒントが分かる無料診断。 12問・約2分・無料・登録不要。
+- [ADHD傾向チェック](https://www.lovegram.jp/adhd-check.html): 15問でADHD傾向の目安と工夫のヒントを知る無料セルフチェック。医学的診断ではない。 15問・約3分・無料・登録不要。
+- [ADHD×仕事チェック](https://www.lovegram.jp/adhd-work.html): 12問で仕事場面の困りやすさと工夫のヒントを知る無料セルフチェック。医学的診断ではない。 12問・約2分・無料・登録不要。
+- [ADHD×恋愛チェック](https://www.lovegram.jp/adhd-love.html): 12問で恋愛場面の困りやすさと伝え方の文例が分かる無料セルフチェック。医学的診断ではない。 12問・約2分・無料・登録不要。
+- [ASD傾向チェック](https://www.lovegram.jp/asd-check.html): 15問でASD傾向の目安と工夫のヒントを知る無料セルフチェック。医学的診断ではない。 15問・約3分・無料・登録不要。
+- [ASD×仕事チェック](https://www.lovegram.jp/asd-work.html): 12問で仕事場面の困りやすさと工夫のヒントを知る無料セルフチェック。医学的診断ではない。 12問・約2分・無料・登録不要。
+- [ASD×恋愛チェック](https://www.lovegram.jp/asd-love.html): 12問で恋愛場面の困りやすさと伝え方の文例が分かる無料セルフチェック。医学的診断ではない。 12問・約2分・無料・登録不要。
+- [境界線チェック](https://www.lovegram.jp/boundary.html): 12問で断れなさ・合わせすぎの傾向を知る無料チェック。 12問・約2分・無料・登録不要。
+- [コミュニケーション癖チェック](https://www.lovegram.jp/communication.html): 12問で仕事・恋愛のコミュニケーションの癖を知る無料チェック。 12問・約2分・無料・登録不要。
+- [回復タイプ診断](https://www.lovegram.jp/recovery.html): 12問で疲れの戻し方（回復タイプ）を知る無料診断。 12問・約2分・無料・登録不要。
+- [自己肯定感の波チェック](https://www.lovegram.jp/self-esteem.html): 12問で自己肯定感が下がりやすい場面を知る無料チェック。医学的診断ではない。 12問・約2分・無料・登録不要。
+- [愛情表現タイプ診断](https://www.lovegram.jp/love-language.html): 15問で愛情の感じ方・伝え方のタイプを知る無料診断。 15問・約3分・無料・登録不要。
+- [なんて送る？診断](https://www.lovegram.jp/nante-okuru.html): 6つの場面別に、相手に送れる言葉の候補が分かる無料診断。 6問・約2分・無料・登録不要。
+
+## その他の主要ページ
+
+- [トップ](https://www.lovegram.jp/): 診断一覧（恋愛／特性・自己理解／仕事のタブと検索）
+- [掛け算プロフィール](https://www.lovegram.jp/profile.html): 複数の診断結果を端末内だけで組み合わせて読むページ
+- [無料特典「診断結果→送れる言葉 文例集」](https://www.lovegram.jp/gift.html): 8タイプ×3場面=24文例、メール登録不要
+- [相性ランキング](https://www.lovegram.jp/ranking.html): 16タイプ全120通りの相性ランキング（エンターテインメント目的の参考値）
+- [HSPあるある100選](https://www.lovegram.jp/hsp-aruaru.html): シーン別100項目のチェック
+- [HSPとは](https://www.lovegram.jp/about-hsp.html): HSP・HSS型HSP・HSEの違いと特徴の解説
+- [恋愛タイプ診断とは](https://www.lovegram.jp/about-lovetype.html): 種類・仕組み・活用法の解説
+- [運営者情報](https://www.lovegram.jp/about.html): 運営者・方針・連絡先
+- [プライバシーポリシー](https://www.lovegram.jp/privacy.html): 診断データ・広告・アクセス解析の取り扱い
+
+## 本
+
+- 『恋愛タイプ診断 24問 ― 気になる人にそのまま送れる「気持ちの伝え方」文例つき』（ラブグラム編集部、Kindle版480円、Kindle Unlimited対象）: https://www.amazon.co.jp/dp/B0HVBVYCD6
+- [本の紹介ページ](https://www.lovegram.jp/book.html)
+
+## 運営
+
+- 運営: ラブグラム編集部
+- X: https://x.com/lovegram_jp
+- note: https://note.com/lovegram
+- 最終更新: 2026-12-18
