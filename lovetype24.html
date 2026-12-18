@@ -503,6 +503,7 @@ function showResult(){
 const r=calcResult();
 fillResult(r.code,r.counts,r.tiedAxes,false);
 gtag('event','diagnosis_complete',{result_type:r.code,invited:partnerKey?true:false});
+if(window.lovegramSaveProfile)lovegramSaveProfile('lovetype24',r.code,TYPES[r.code].name,null);
 if(partnerKey){const sym=MATRIX[ORDER.indexOf(r.code)][ORDER.indexOf(partnerKey)];gtag('event','compatibility_complete',{my_type:r.code,partner_type:partnerKey,symbol:sym});}
 show("scr-r");
 history.replaceState(null,"","#result");
@@ -654,5 +655,5 @@ $("retry").textContent="あなたも診断してみる(無料・約3分)";
 show("scr-r");
 }
 </script>
-</body>
+<script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script></body>
 </html>

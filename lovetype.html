@@ -787,6 +787,7 @@ function showResult(){
 
   showCompat(key);
   show("scr-r");
+  if(window.lovegramSaveProfile)lovegramSaveProfile("lovetype",typeCode(key),LABEL[key],devClamped);
   history.replaceState(null,"","#result");
   window._resultText="私の恋愛タイプは【"+LABEL[key]+"】でした🌸\n"+typeCode(key)+" / "+t.name+"(なないろ村では"+NICK[key]+")\n恋愛偏差値"+window._devScore+"・全体の約"+RARITY[key]+"%のタイプ\nあなたの恋愛タイプは? #ラブグラム #恋愛タイプ診断\nhttps://lovegram.jp/lovetype.html";
 }
@@ -821,5 +822,5 @@ $("shareImg").addEventListener("click",()=>shareImageResult(window._myKey));
 $("invite").addEventListener("click",inviteShare);
 $("retry").addEventListener("click",reset);
 </script>
-</body>
+<script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script></body>
 </html>

@@ -325,6 +325,7 @@ function showResult(){
   window._resultText="脈ありチェッカーで診断したら「"+lv.name+"」("+pct+"%)でした🌸\nあなたも診断してみて→ https://lovegram.jp/miari.html\n#ラブグラム #脈あり診断";
   window._shareData=[lv.name,pct+"%",CH[lv.face]];
   if(typeof gtag==="function")gtag("event","diagnosis_complete",{diagnosis:"miari",result_type:lv.name,score:pct});
+  if(window.lovegramSaveProfile)lovegramSaveProfile("miari",lv.name,lv.name,pct);
 }
 async function shareResult(){
   const text=window._resultText||"脈ありチェッカー https://lovegram.jp/miari.html";
@@ -344,5 +345,5 @@ $("shareImg").addEventListener("click",()=>{if(typeof gtag==="function")gtag("ev
 $("giftCta").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","gift_cta_click",{source:"miari_result"});});
 $("retry").addEventListener("click",reset);
 </script>
-</body>
+<script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script></body>
 </html>
