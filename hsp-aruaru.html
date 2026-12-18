@@ -47,6 +47,17 @@ a{color:var(--fuji)}
 .btn{display:block;text-align:center;font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,var(--fuji),#a795d6);border-radius:999px;padding:16px;margin-top:26px;text-decoration:none;box-shadow:0 10px 24px rgba(141,123,192,.3)}
 .sub{display:block;text-align:center;font-size:13px;color:var(--fuji);margin-top:14px}
 .note{font-size:12px;color:var(--muted);margin-top:18px;padding-top:12px;border-top:1px solid #eee}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tab{border:2px solid var(--fuji-soft);background:#fff;color:var(--fuji);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--fuji);color:#fff;border-color:var(--fuji)}
+.aruaru-list li{cursor:pointer;border-radius:8px}
+.aruaru-list li.on{background:var(--fuji-soft);font-weight:700}
+.aruaru-list li.on::before{content:"✓";background:#57a773}
+.counter{position:sticky;bottom:12px;background:var(--fuji);color:#fff;border-radius:999px;padding:12px 18px;text-align:center;font-weight:700;box-shadow:0 10px 24px rgba(90,70,140,.35);margin-top:20px;font-size:15px}
+.result{background:var(--fuji-soft);border-radius:12px;padding:18px;margin-top:22px;text-align:center}
+.result b{font-size:20px;color:var(--fuji)}
+.hide{display:none}
 footer{margin-top:36px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
 </style>
@@ -58,17 +69,17 @@ footer a{color:inherit}
 <h1>HSPあるある100選</h1>
 <p class="lead">繊細さんが思わず「わかる」と頷いてしまう瞬間を、シーン別に100個集めました。</p>
 
-<div class="toc">
-<p>この記事の内容</p>
-<a href="#sense">感覚・刺激編(1〜20)</a>
-<a href="#kanjyo">感情・共感編(21〜40)</a>
-<a href="#ningen">人間関係編(41〜60)</a>
-<a href="#renai">恋愛編(61〜75)</a>
-<a href="#work">仕事・日常編(76〜90)</a>
-<a href="#hss">HSS型HSPあるある(91〜100)</a>
+<div class="tabs" role="tablist" aria-label="あるあるカテゴリ">
+<button type="button" class="tab on" data-cat="all">すべて</button>
+<button type="button" class="tab" data-cat="sense">感覚・刺激</button>
+<button type="button" class="tab" data-cat="kanjyo">感情・共感</button>
+<button type="button" class="tab" data-cat="ningen">人間関係</button>
+<button type="button" class="tab" data-cat="renai">恋愛</button>
+<button type="button" class="tab" data-cat="work">仕事・日常</button>
+<button type="button" class="tab" data-cat="hss">HSS型</button>
 </div>
 
-<p>いくつ当てはまるか数えながら読んでみてください。当てはまる数が多いほど、繊細さん(HSP)気質が強いかもしれません。自分の傾向を詳しく知りたい方は、記事の最後にある<a href="/hsp.html">HSP気質チェック</a>もどうぞ。</p>
+<p>当てはまるものをタップしてください。下に数が自動で出ます。当てはまる数が多いほど、繊細さん(HSP)気質が強いかもしれません。</p>
 
 <h2 id="sense">感覚・刺激編</h2>
 <ol class="aruaru-list">
@@ -198,9 +209,64 @@ footer a{color:inherit}
 
 <p class="note">本記事は一般的な気質の傾向をまとめた読み物であり、医学的な診断・助言に代わるものではありません。HSPについて詳しくは<a href="/about-hsp.html">HSPとは?</a>もご覧ください。</p>
 </div>
+
+<div class="result" id="aruResult">
+<p>当てはまった数</p>
+<p><b id="aruCount">0</b> / 100</p>
+<p id="aruMsg">タップして数えてみてください。</p>
+<button type="button" id="aruShare" style="display:inline-block;background:linear-gradient(135deg,var(--fuji),#a795d6);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;margin:8px">結果をシェアする</button>
+<button type="button" id="aruCopy" style="display:inline-block;background:#fff;color:var(--fuji);border:2px solid var(--fuji);border-radius:999px;padding:10px 24px;font:inherit;font-weight:700;cursor:pointer;margin:8px">文をコピーする</button>
+</div>
+<div class="counter" id="aruCounter">当てはまる：0 / 100</div>
 <a class="btn" href="/hsp.html">HSP気質チェックをやってみる(無料)</a>
+<a class="sub" href="/profile.html">🧩 掛け算プロフィールで結果を組み合わせる</a>
 <a class="sub" href="/">ほかの診断も見る</a>
 <footer><a href="/about-hsp.html">HSPとは</a> ・ <a href="/privacy.html">プライバシーポリシー</a><br>© LOVEGRAM — lovegram.jp</footer>
 </div>
+
+<script>
+(function(){
+var cats=['sense','kanjyo','ningen','renai','work','hss'];
+var heads=document.querySelectorAll('h2[id]'), lists=document.querySelectorAll('.aruaru-list');
+heads.forEach(function(h,i){h.setAttribute('data-cat',cats[i]||'');});
+lists.forEach(function(l,i){l.setAttribute('data-cat',cats[i]||'');});
+var count=0;
+function msg(n){return n===0?'タップして数えてみてください。':n<20?'繊細さは場面によって出るタイプかもしれません。':n<45?'繊細さんの傾向がわりと出ています。疲れやすい場面を知っておくと楽になります。':n<70?'かなり繊細さん寄りです。回復の時間と境界線を大事にしてください。':'ほぼ全部当てはまる繊細さんです。無理のない環境づくりが何より大事です。';}
+function update(){
+ document.getElementById('aruCount').textContent=count;
+ document.getElementById('aruCounter').textContent='当てはまる：'+count+' / 100';
+ document.getElementById('aruMsg').textContent=msg(count);
+}
+document.querySelectorAll('.aruaru-list li').forEach(function(li){
+ li.setAttribute('role','button');li.setAttribute('aria-pressed','false');
+ li.addEventListener('click',function(){
+  var on=li.classList.toggle('on');li.setAttribute('aria-pressed',on?'true':'false');
+  count+=on?1:-1;update();
+  if(window.gtag)gtag('event','aruaru_check',{diagnosis:'hsp-aruaru',count:count});
+ });
+});
+document.querySelectorAll('.tab').forEach(function(t){
+ t.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  t.classList.add('on');var c=t.getAttribute('data-cat');
+  heads.forEach(function(h){h.classList.toggle('hide',c!=='all'&&h.getAttribute('data-cat')!==c)});
+  lists.forEach(function(l){l.classList.toggle('hide',c!=='all'&&l.getAttribute('data-cat')!==c)});
+  if(window.gtag)gtag('event','aruaru_tab',{diagnosis:'hsp-aruaru',category:c});
+ });
+});
+function shareText(){return 'HSPあるある100選、私は'+count+'個当てはまりました🌿 あなたはいくつ？';}
+document.getElementById('aruShare').onclick=function(){
+ if(window.gtag)gtag('event','share_click',{diagnosis:'hsp-aruaru',method:'share',count:count});
+ if(navigator.share){navigator.share({text:shareText(),url:'https://www.lovegram.jp/hsp-aruaru.html'}).catch(function(){});}
+ else{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent('https://www.lovegram.jp/hsp-aruaru.html'),'_blank');}
+};
+document.getElementById('aruCopy').onclick=function(){
+ var btn=this;
+ if(window.gtag)gtag('event','share_click',{diagnosis:'hsp-aruaru',method:'copy',count:count});
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareText()+' https://www.lovegram.jp/hsp-aruaru.html').then(function(){btn.textContent='コピーしました';});}
+};
+update();
+})();
+</script>
 </body>
 </html>

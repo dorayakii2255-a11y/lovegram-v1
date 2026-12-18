@@ -56,6 +56,14 @@ a{color:var(--sakura)}
 .pair-pts li{margin-bottom:2px}
 .btn{display:block;text-align:center;font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,var(--sakura),#ff8fb3);border-radius:999px;padding:16px;margin-top:26px;text-decoration:none;box-shadow:0 10px 24px rgba(240,98,146,.3)}
 .sub{display:block;text-align:center;font-size:13px;color:var(--sakura);margin-top:14px}
+
+.tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 4px;flex-wrap:wrap}
+.tab{border:2px solid var(--sakura-soft);background:#fff;color:var(--sakura);border-radius:999px;padding:8px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--sakura);color:#fff;border-color:var(--sakura)}
+.finder{background:var(--sakura-soft);border-radius:12px;padding:16px 18px;margin:16px 0;text-align:center}
+.finder select{font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid #f3d9e2;max-width:100%;margin:4px}
+.hide{display:none}
+.rank-item.hit{outline:3px solid var(--gold)}
 footer{margin-top:36px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
 </style>
@@ -85,6 +93,17 @@ footer a{color:inherit}
 <p style="font-size:13px;color:var(--muted)">順位は優劣ではなく個性の組み合わせです。低いペアほど、違いを知るヒントになります。</p>
 </div>
 
+
+<div class="finder">
+<p><b>🔍 ふたりの組み合わせを探す</b></p>
+<select id="findA" aria-label="自分のタイプ"><option value="">自分のタイプ</option><option value="理想家の航海士タイプ(ぼうし)">理想家の航海士タイプ(ぼうし)</option><option value="マイペースな戦略家タイプ(そろばん)">マイペースな戦略家タイプ(そろばん)</option><option value="気まぐれな芸術家タイプ(えのぐ)">気まぐれな芸術家タイプ(えのぐ)</option><option value="クールな観察者タイプ(みけ)">クールな観察者タイプ(みけ)</option><option value="自由な冒険者タイプ(ぱたぱた)">自由な冒険者タイプ(ぱたぱた)</option><option value="直感型の狩人タイプ(ひらめき)">直感型の狩人タイプ(ひらめき)</option><option value="一途な庭師タイプ(みみなが)">一途な庭師タイプ(みみなが)</option><option value="頼れる大黒柱タイプ(もこ)">頼れる大黒柱タイプ(もこ)</option><option value="甘えん坊の詩人タイプ(つぶやき)">甘えん坊の詩人タイプ(つぶやき)</option><option value="静かな守護者タイプ(しろいぬ)">静かな守護者タイプ(しろいぬ)</option><option value="独立した外交官タイプ(てがみ)">独立した外交官タイプ(てがみ)</option><option value="孤高の研究者タイプ(ほうほう)">孤高の研究者タイプ(ほうほう)</option><option value="情熱の太陽タイプ(ぽかぽか)">情熱の太陽タイプ(ぽかぽか)</option><option value="尽くす騎士タイプ(てぶくろ)">尽くす騎士タイプ(てぶくろ)</option><option value="誠実な建築家タイプ(めがね)">誠実な建築家タイプ(めがね)</option><option value="職人気質の匠タイプ(はちまき)">職人気質の匠タイプ(はちまき)</option></select>
+<select id="findB" aria-label="相手のタイプ"><option value="">相手のタイプ</option><option value="理想家の航海士タイプ(ぼうし)">理想家の航海士タイプ(ぼうし)</option><option value="マイペースな戦略家タイプ(そろばん)">マイペースな戦略家タイプ(そろばん)</option><option value="気まぐれな芸術家タイプ(えのぐ)">気まぐれな芸術家タイプ(えのぐ)</option><option value="クールな観察者タイプ(みけ)">クールな観察者タイプ(みけ)</option><option value="自由な冒険者タイプ(ぱたぱた)">自由な冒険者タイプ(ぱたぱた)</option><option value="直感型の狩人タイプ(ひらめき)">直感型の狩人タイプ(ひらめき)</option><option value="一途な庭師タイプ(みみなが)">一途な庭師タイプ(みみなが)</option><option value="頼れる大黒柱タイプ(もこ)">頼れる大黒柱タイプ(もこ)</option><option value="甘えん坊の詩人タイプ(つぶやき)">甘えん坊の詩人タイプ(つぶやき)</option><option value="静かな守護者タイプ(しろいぬ)">静かな守護者タイプ(しろいぬ)</option><option value="独立した外交官タイプ(てがみ)">独立した外交官タイプ(てがみ)</option><option value="孤高の研究者タイプ(ほうほう)">孤高の研究者タイプ(ほうほう)</option><option value="情熱の太陽タイプ(ぽかぽか)">情熱の太陽タイプ(ぽかぽか)</option><option value="尽くす騎士タイプ(てぶくろ)">尽くす騎士タイプ(てぶくろ)</option><option value="誠実な建築家タイプ(めがね)">誠実な建築家タイプ(めがね)</option><option value="職人気質の匠タイプ(はちまき)">職人気質の匠タイプ(はちまき)</option></select>
+<p id="findMsg" style="font-size:13px;color:var(--muted)">TOP10・ワースト10に入っている組み合わせは、選ぶと光ります。入っていない場合は中位の相性です。</p>
+</div>
+<div class="tabs" role="tablist" aria-label="ランキング切替">
+<button type="button" class="tab on" data-sec="best">💗 最強カップル TOP10</button>
+<button type="button" class="tab" data-sec="worst">⚡ 要注意ペア ワースト10</button>
+</div>
 <h2 id="best">💗 相性最強カップル TOP10</h2>
 <div class="rank-item">
 <span class="rank-num gold">1</span>
@@ -92,7 +111,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">理想家の航海士タイプ(ぼうし) × マイペースな戦略家タイプ(そろばん)</p>
 <p class="pair-score">相性 <b>99%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">距離感が合う、安心感のある組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -101,7 +120,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">気まぐれな芸術家タイプ(えのぐ) × クールな観察者タイプ(みけ)</p>
 <p class="pair-score">相性 <b>99%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">感性と冷静さが補い合う組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -110,7 +129,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">自由な冒険者タイプ(ぱたぱた) × 直感型の狩人タイプ(ひらめき)</p>
 <p class="pair-score">相性 <b>96%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">自由さが噛み合う、刺激のある組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -119,7 +138,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">一途な庭師タイプ(みみなが) × 頼れる大黒柱タイプ(もこ)</p>
 <p class="pair-score">相性 <b>96%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">一途さと包容力が支え合う組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -128,7 +147,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">甘えん坊の詩人タイプ(つぶやき) × 静かな守護者タイプ(しろいぬ)</p>
 <p class="pair-score">相性 <b>96%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">甘えと見守りが合う、穏やかな組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -137,7 +156,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">独立した外交官タイプ(てがみ) × 孤高の研究者タイプ(ほうほう)</p>
 <p class="pair-score">相性 <b>95%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">自立同士で尊重し合える組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -146,7 +165,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">情熱の太陽タイプ(ぽかぽか) × 尽くす騎士タイプ(てぶくろ)</p>
 <p class="pair-score">相性 <b>93%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">情熱と献身が響き合う組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -155,7 +174,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">誠実な建築家タイプ(めがね) × 職人気質の匠タイプ(はちまき)</p>
 <p class="pair-score">相性 <b>92%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">誠実さと職人気質が信頼を育てる組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -164,7 +183,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">自由な冒険者タイプ(ぱたぱた) × クールな観察者タイプ(みけ)</p>
 <p class="pair-score">相性 <b>86%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">自由と観察眼が心地よい距離を作る組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -173,7 +192,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">独立した外交官タイプ(てがみ) × マイペースな戦略家タイプ(そろばん)</p>
 <p class="pair-score">相性 <b>86%</b></p>
-<ul class="pair-pts"><li>恋人との距離感の好みがぴったり。一緒にいたい度合いが同じなので、束縛感やさみしさのすれ違いが起きにくいふたりです。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">外交力とマイペースが釣り合う組み合わせ</p>
 </div>
 </div>
 
@@ -185,7 +204,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">孤高の研究者タイプ(ほうほう) × 尽くす騎士タイプ(てぶくろ)</p>
 <p class="pair-score">相性 <b>38%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">一緒にいたい度合いの差がすれ違いやすい組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -194,7 +213,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">クールな観察者タイプ(みけ) × 頼れる大黒柱タイプ(もこ)</p>
 <p class="pair-score">相性 <b>38%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">距離の取り方の差をすり合わせたい組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -203,7 +222,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">自由な冒険者タイプ(ぱたぱた) × 誠実な建築家タイプ(めがね)</p>
 <p class="pair-score">相性 <b>38%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">自由さと計画性の差がぶつかりやすい組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -212,7 +231,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">マイペースな戦略家タイプ(そろばん) × 静かな守護者タイプ(しろいぬ)</p>
 <p class="pair-score">相性 <b>40%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">ペースの差に早めの約束が効く組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -221,7 +240,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">独立した外交官タイプ(てがみ) × 情熱の太陽タイプ(ぽかぽか)</p>
 <p class="pair-score">相性 <b>40%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">熱量の差を言葉で埋めたい組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -230,7 +249,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">気まぐれな芸術家タイプ(えのぐ) × 一途な庭師タイプ(みみなが)</p>
 <p class="pair-score">相性 <b>41%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">表現方法の差を愛情として受け取る練習が要る組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -239,7 +258,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">直感型の狩人タイプ(ひらめき) × 誠実な建築家タイプ(めがね)</p>
 <p class="pair-score">相性 <b>42%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">直感と堅実さ、進め方の差に注意の組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -248,7 +267,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">独立した外交官タイプ(てがみ) × 尽くす騎士タイプ(てぶくろ)</p>
 <p class="pair-score">相性 <b>42%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">献身と直感、受け取り方の差に注意の組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -257,7 +276,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">直感型の狩人タイプ(ひらめき) × 職人気質の匠タイプ(はちまき)</p>
 <p class="pair-score">相性 <b>43%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>愛情表現のスタイルが同じなので、お互いの「好き」がまっすぐ伝わりやすいふたりです。</li></ul>
+<p class="pair-pts">計画性と自由さ、予定の立て方で揉めやすい組み合わせ</p>
 </div>
 </div>
 <div class="rank-item">
@@ -266,7 +285,7 @@ footer a{color:inherit}
 <div class="pair-info">
 <p class="pair-name">気まぐれな芸術家タイプ(えのぐ) × 頼れる大黒柱タイプ(もこ)</p>
 <p class="pair-score">相性 <b>43%</b></p>
-<ul class="pair-pts"><li>「もっと一緒にいたい」派と「自分の時間も欲しい」派の組み合わせ。悪いことではありませんが、会う頻度や連絡のペースは早めにすり合わせておくと安心です。</li><li>言葉で伝える人と行動で示す人の組み合わせ。実は補い合える名コンビで、相手の表現方法を「愛情の形」として受け取れれば最強です。</li></ul>
+<p class="pair-pts">感性と包容力、甘え方の差を伝え合いたい組み合わせ</p>
 </div>
 </div>
 
@@ -301,6 +320,43 @@ document.getElementById('rankCopy').onclick=function(){
 };
 document.getElementById('rankGiftCta').onclick=function(){if(window.gtag)gtag("event","gift_cta_click",{source:"ranking_bottom"});};
 document.getElementById('rankDiagCta').onclick=function(){if(window.gtag)gtag("event","cta_click",{source:"ranking_bottom",target:"lovetype24"});};
+</script>
+
+<script>
+(function(){
+var bestH=document.getElementById('best'),worstH=document.getElementById('worst');
+function sectionItems(h){var out=[],el=h.nextElementSibling;while(el&&el.tagName!=='H2'){if(el.classList&&el.classList.contains('rank-item'))out.push(el);el=el.nextElementSibling;}return out;}
+var bestItems=sectionItems(bestH),worstItems=sectionItems(worstH);
+var worstNote=worstH.nextElementSibling;
+function show(sec){
+ var isBest=sec==='best';
+ bestH.classList.toggle('hide',!isBest);worstH.classList.toggle('hide',isBest);
+ if(worstNote&&worstNote.tagName==='P')worstNote.classList.toggle('hide',isBest);
+ bestItems.forEach(function(e){e.classList.toggle('hide',!isBest)});
+ worstItems.forEach(function(e){e.classList.toggle('hide',isBest)});
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-sec')===sec)});
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+ show(t.getAttribute('data-sec'));
+ if(window.gtag)gtag('event','ranking_tab',{diagnosis:'ranking',section:t.getAttribute('data-sec')});
+});});
+show('best');
+function find(){
+ var a=document.getElementById('findA').value,b=document.getElementById('findB').value;
+ document.querySelectorAll('.rank-item').forEach(function(e){e.classList.remove('hit')});
+ if(!a||!b)return;
+ var hit=null,sec=null;
+ bestItems.forEach(function(e){var n=e.querySelector('.pair-name').textContent;if(n.indexOf(a)>=0&&n.indexOf(b)>=0){hit=e;sec='best';}});
+ worstItems.forEach(function(e){var n=e.querySelector('.pair-name').textContent;if(n.indexOf(a)>=0&&n.indexOf(b)>=0){hit=e;sec='worst';}});
+ var msg=document.getElementById('findMsg');
+ if(hit){show(sec);hit.classList.add('hit');hit.scrollIntoView({behavior:'smooth',block:'center'});
+  msg.textContent=(sec==='best'?'最強カップル':'要注意ペア')+'に入っています。光っているカードを見てください。';}
+ else{msg.textContent='TOP10・ワースト10には入っていません。中位の相性です。診断の招待リンクで直接チェックできます。';}
+ if(window.gtag)gtag('event','ranking_find',{diagnosis:'ranking',found:hit?1:0});
+}
+document.getElementById('findA').addEventListener('change',find);
+document.getElementById('findB').addEventListener('change',find);
+})();
 </script>
 </body>
 </html>
