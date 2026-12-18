@@ -202,6 +202,11 @@ select.pselect:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tiebox b{color:#a9853f}
 .typelinks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .typelinks a{font-size:13.5px}
+.invite-box{margin-top:18px;background:var(--sakura-soft);border:1.5px solid var(--sakura);border-radius:12px;padding:16px}
+.invite-box h4{font-size:15px;margin-bottom:6px;color:var(--ink)}
+.invite-box p{font-size:13px;line-height:1.8}
+.invite-text{width:100%;font-family:inherit;font-size:13px;line-height:1.8;color:var(--ink);background:#fff;border:1px solid #f3d9e2;border-radius:10px;padding:10px 12px;margin:10px 0;resize:none}
+.invite-steps{font-size:12.5px;color:var(--muted);text-align:left;line-height:1.9;margin-top:10px}
 footer{margin-top:40px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
 </style>
@@ -218,7 +223,7 @@ footer a{color:inherit}
 <p class="deliver">— 相性診断のご招待 —</p>
 <div class="chara-face" id="inviterChara"></div>
 <p class="invite-name" id="inviterName"></p>
-<p class="invite-msg">この子があなたを待っています💌<br>あなたも診断すると、<b>ふたりの相性</b>がわかります。</p>
+<p class="invite-msg">この子があなたを待っています💌<br>24問（約3分・登録不要）に答えると、あなたの恋愛タイプと、<b>ふたりの相性</b>・すれ違いやすいポイントがわかります。<br><span style="font-size:12px;color:var(--muted)">結果はこの画面にだけ表示され、相手に自動で送られることはありません。</span></p>
 </div>
 <div id="normalHero">
 <h1>あなたの「好き」には、<br><span class="accent">カタチ</span>がある。</h1>
@@ -333,10 +338,16 @@ footer a{color:inherit}
 <p class="note" style="text-align:left">相性は「合う・合わない」の判定ではなく、「どこを工夫すればいいか」の地図です。64通りすべての組み合わせと、すれ違いやすい組み合わせで使える文例は、本『恋愛タイプ診断 24問』の相性マトリクスで読めます。</p>
 <a class="sub" href="/book.html" style="display:block;text-align:center;font-size:13px;color:var(--gold);margin-top:10px;font-weight:700">本の紹介ページを見る →</a>
 </div>
+<div class="invite-box">
+<h4>💌 相手に送って、ふたりの相性を見る</h4>
+<p>下の文をそのままコピーして、LINEやDMで送れます。相手が診断すると、相手の画面でふたりの相性が表示されます。気軽にどうぞ、くらいの温度で大丈夫です。</p>
+<textarea class="invite-text" id="inviteText" rows="4" readonly></textarea>
+<button class="btn" id="invite" style="margin-top:0">💌 この文で相手に送る</button>
+<button class="btn ghost" id="copyInvite">文をコピーする</button>
+<p class="invite-steps">送り方：①上の文をコピー ②LINEやDMに貼って送る ③相手が24問に答えると相性が表示されます</p>
 </div>
 </div>
-
-<button class="btn" id="invite">💌 気になる人に診断を送る</button>
+</div>
 <a class="btn xbtn" id="shareX" href="#" target="_blank" rel="noopener" style="text-decoration:none">𝕏 Xで結果をシェアする</a>
 <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
 <button class="btn ghost" id="share">結果をテキストでシェアする</button>
@@ -479,6 +490,10 @@ renderCompat();
 $("resultOrder").insertBefore($("compatCard"),$("bookCard"));
 $("deliverTitle").textContent="— ふたりの相性診断書 —";
 }
+/* 招待文(コピーできる一文) */
+const inviteUrl="https://lovegram.jp/lovetype24.html?p="+code;
+window._inviteText="恋愛タイプ診断やってみたら、私は「"+t.name+"」だった🌸\nよかったら、あなたもやってみて。ふたりの相性も出るみたい💗\n無理のないときにどうぞ→ "+inviteUrl;
+const itEl=$("inviteText");if(itEl)itEl.value=window._inviteText;
 /* シェア文 */
 const resultUrl="https://lovegram.jp/lovetype24.html?r="+code;
 window._resultText="私の恋愛タイプはでした"+t.emoji+"\n「"+t.catch+"」\n"+codeDisp(code)+" / キーワード:"+t.kw.join("・")+"\nあなたの恋愛タイプは? #ラブグラム #恋愛タイプ診断\n"+resultUrl;
@@ -487,7 +502,8 @@ $("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(win
 function showResult(){
 const r=calcResult();
 fillResult(r.code,r.counts,r.tiedAxes,false);
-gtag('event','diagnosis_complete',{result_type:r.code});
+gtag('event','diagnosis_complete',{result_type:r.code,invited:partnerKey?true:false});
+if(partnerKey){const sym=MATRIX[ORDER.indexOf(r.code)][ORDER.indexOf(partnerKey)];gtag('event','compatibility_complete',{my_type:r.code,partner_type:partnerKey,symbol:sym});}
 show("scr-r");
 history.replaceState(null,"","#result");
 }
@@ -513,9 +529,7 @@ $("selYou").addEventListener("change",renderCompat);
 /* ================= シェア ================= */
 async function inviteShare(){
 gtag('event','share_click',{method:'invite'});
-const myKey2=window._myKey;
-const url="https://lovegram.jp/lovetype24.html?p="+myKey2;
-const text="私の恋愛タイプは「"+TYPES[myKey2].name+"」でした🌸\nこのリンクから診断すると、私との相性がわかるよ💗\n"+url;
+const text=window._inviteText||"恋愛タイプ診断、よかったらやってみて🌸 https://lovegram.jp/lovetype24.html";
 if(navigator.share){try{await navigator.share({text});return;}catch(e){}}
 try{await navigator.clipboard.writeText(text);alert("招待メッセージをコピーしました。LINEやDMに貼り付けて送ってね!");}
 catch(e){alert(text);}
@@ -619,6 +633,7 @@ $("optB").addEventListener("click",()=>answer(false));
 $("share").addEventListener("click",shareResult);
 $("shareImg").addEventListener("click",shareImageResult);
 $("invite").addEventListener("click",inviteShare);
+const copyBtn=$("copyInvite");if(copyBtn)copyBtn.addEventListener("click",async()=>{gtag('event','share_click',{method:'invite_copy'});try{await navigator.clipboard.writeText(window._inviteText||"");copyBtn.textContent="コピーしました ✓";setTimeout(()=>copyBtn.textContent="文をコピーする",2000);}catch(e){const el=$("inviteText");if(el){el.select();}}});
 $("retry").addEventListener("click",reset);
 $("shareX").addEventListener("click",()=>gtag('event','share_click',{method:'x'}));
 document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click',{source:'lovetype24_result'})));
@@ -630,6 +645,7 @@ $("inviteHero").hidden=false;
 $("inviterChara").innerHTML=CHARS[partnerKey];
 $("inviterName").textContent=TYPES[partnerKey].name+"さん";
 $("start").textContent="相性診断をはじめる(無料・約3分)";
+gtag('event','invite_landing',{partner_type:partnerKey});
 document.title="相性診断のご招待|ラブグラム";
 }
 if(viewKey){
