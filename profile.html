@@ -68,7 +68,13 @@ var DIAGS=[
  {id:"adhd-love",label:"ADHD×恋愛",url:"/adhd-love.html",group:"love"},
  {id:"asd-check",label:"ASD傾向チェック",url:"/asd-check.html",group:"trait"},
  {id:"asd-work",label:"ASD×仕事",url:"/asd-work.html",group:"work"},
- {id:"asd-love",label:"ASD×恋愛",url:"/asd-love.html",group:"love"}
+ {id:"asd-love",label:"ASD×恋愛",url:"/asd-love.html",group:"love"},
+ {id:"attachment",label:"愛着スタイル診断",url:"/attachment.html",group:"love"},
+ {id:"love-language",label:"愛情表現タイプ診断",url:"/love-language.html",group:"love"},
+ {id:"boundary",label:"境界線チェック",url:"/boundary.html",group:"trait"},
+ {id:"communication",label:"コミュニケーション癖チェック",url:"/communication.html",group:"work"},
+ {id:"recovery",label:"回復タイプ診断",url:"/recovery.html",group:"trait"},
+ {id:"self-esteem",label:"自己肯定感の波チェック",url:"/self-esteem.html",group:"trait"}
 ];
 var KEY="lovegram_profile_v1";
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};}}
@@ -105,6 +111,17 @@ if(has(["miari"])&&has(["lovetype24"]))
   combos.push({t:"脈あり × 恋愛タイプ",b:"相手のサインの読み方と、自分の進め方の両方が見えてきました。脈の温度に合わせて、自分のタイプの得意な伝え方を使うのが一番自然です。"});
 if(has(["lovetype"])&&has(["lovetype24"]))
   combos.push({t:"16タイプ × 恋愛タイプ24問",b:"性格の土台と恋愛の進め方、2つのレンズが揃いました。普段の自分と恋愛中の自分で違う顔が出ていたら、そこがあなたの伸びしろです。"});
+
+if(has(["attachment"])&&has(["lovetype24"]))
+  combos.push({t:"愛着スタイル × 恋愛タイプ",b:"距離の取り方のクセと、好きのカタチの両方が見えてきました。不安が強く出る場面では、自分の恋愛タイプの得意な伝え方に「安心の一言」を添えると、すれ違いが減ります。"});
+if(has(["boundary"])&&has(["hsp","hsp-love","hsp-work"]))
+  combos.push({t:"境界線 × HSP傾向",b:"敏感で疲れやすいのに、断れずに引き受けてしまう組み合わせ。回復分を先に確保してから予定を入れる順番に変えると、消耗がかなり減ります。"});
+if(has(["love-language"])&&has(["attachment"]))
+  combos.push({t:"愛情表現 × 愛着スタイル",b:"愛情の感じ方と距離感の両方が分かると、相手に何を求めているのかが言葉にできます。「こうされると安心する」を具体的に伝えるのが一番の近道です。"});
+if(has(["recovery"])&&has(["self-esteem"]))
+  combos.push({t:"回復タイプ × 自己肯定感の波",b:"波が下がった時の戻し方が見えてきました。落ち込んだ日は、自分を責める前にまず回復タイプの方法で体と心を戻す順番がおすすめです。"});
+if(has(["communication"])&&has(["boundary"]))
+  combos.push({t:"コミュニケーション癖 × 境界線",b:"伝え方のクセと、引き受けすぎの傾向が重なります。希望は短く先に、断る時は理由を盛らずに。この2つで関係の疲れが減ります。"});
 if(done.length>=5)
   combos.push({t:"プロフィールが育ってきました",b:"診断が"+done.length+"件集まりました。単体の結果より、組み合わせで読む方が「自分の取扱説明書」に近づきます。疲れた時に読み返すと、回復の手がかりになります。"});
 if(combos.length){
