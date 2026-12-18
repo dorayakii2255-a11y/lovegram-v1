@@ -285,6 +285,17 @@ footer a{color:inherit}
 <div class="tiebox" id="tieBox" hidden></div>
 </div>
 
+<!-- 無料特典への導線(funnel-2026-12-18) -->
+<div class="card" id="giftCard">
+<span class="seal">無料特典</span>
+<div class="result-sec" style="margin-top:2px">
+<h3>結果を「送れる言葉」に変える文例集</h3>
+<p style="font-size:14px">8タイプ×3場面の文例を、メール登録不要で無料でお渡ししています。自分のタイプの言葉を、そのまま相手に送れる形でどうぞ。</p>
+</div>
+<a class="btn" id="giftCta" href="/gift.html?utm_source=lovetype24&utm_medium=result" style="margin-top:18px">無料で文例集を受け取る</a>
+<p class="note">登録不要。そのまま開けます。</p>
+</div>
+
 <!-- 本への導線(funnel-page.md §2-3) -->
 <div class="card goldcard" id="bookCard">
 <span class="seal">本のご案内</span>
@@ -609,7 +620,8 @@ $("shareImg").addEventListener("click",shareImageResult);
 $("invite").addEventListener("click",inviteShare);
 $("retry").addEventListener("click",reset);
 $("shareX").addEventListener("click",()=>gtag('event','share_click',{method:'x'}));
-document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click')));
+document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click',{source:'lovetype24_result'})));
+const giftCta=document.getElementById('giftCta');if(giftCta)giftCta.addEventListener('click',()=>gtag('event','gift_cta_click',{source:'lovetype24_result'}));
 $("minis").innerHTML=["ECR","ECS","EDR","ICS"].map(k=>CHARS[k]).join("");
 if(partnerKey){
 $("normalHero").hidden=true;
