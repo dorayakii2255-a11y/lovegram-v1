@@ -61,6 +61,12 @@ h1{font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,6.6v
 .about p{font-size:13px;color:var(--ink)}
 footer{margin-top:40px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 12px}
+.tab{font:inherit;font-weight:700;font-size:13px;background:#fff;color:var(--ink);border:1.5px solid #f0d7e2;border-radius:999px;padding:8px 16px;cursor:pointer}
+.tab.on{background:var(--sakura);border-color:var(--sakura);color:#fff}
+#diagSearch{width:100%;font:inherit;font-size:14px;border:1.5px solid #f0d7e2;border-radius:999px;padding:11px 18px;margin:0 0 16px;background:#fff;color:var(--ink)}
+.dcard.hide{display:none}
+
 </style>
 </head>
 <body>
@@ -73,9 +79,17 @@ footer a{color:inherit}
   
 
   <p class="section-label">― 診断をえらぶ ―</p>
-  <div class="grid">
+  <div class="tabs" role="tablist" aria-label="診断カテゴリ">
+    <button type="button" class="tab on" data-tab="all">おすすめ</button>
+    <button type="button" class="tab" data-tab="love">恋愛</button>
+    <button type="button" class="tab" data-tab="trait">特性・自己理解</button>
+    <button type="button" class="tab" data-tab="work">仕事</button>
+  </div>
+  <input id="diagSearch" type="search" placeholder="診断を検索（例：HSP、脈あり、仕事）" aria-label="診断を検索">
+  <p id="noResult" style="display:none;text-align:center;color:var(--muted);font-size:13px">見つかりませんでした。別の言葉で探してみてください。</p>
+  <div class="grid" id="diagGrid">
 
-    <a class="dcard" href="/lovetype24.html" style="border-left-color:#e0517f;background:linear-gradient(180deg,#fff,#fff6f9)">
+    <a class="dcard" data-cat="love" href="/lovetype24.html" style="border-left-color:#e0517f;background:linear-gradient(180deg,#fff,#fff6f9)">
       <span class="ico"><svg width="56" height="56" viewBox="0 0 120 120" role="img"><ellipse cx="26" cy="44" rx="9" ry="21" fill="#c97f3d" transform="rotate(13 26 44)"/><ellipse cx="94" cy="44" rx="9" ry="21" fill="#c97f3d" transform="rotate(-13 94 44)"/><path d="M84 100 q15 -5 14 -18" stroke="#c97f3d" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="107" rx="7" ry="5" fill="#e8a85c"/><ellipse cx="70" cy="107" rx="7" ry="5" fill="#e8a85c"/><path d="M44 106 Q44 78 60 78 Q76 78 76 106 Z" fill="#e8a85c"/><path d="M45 90 q-10 4 -12 11" stroke="#e8a85c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M75 90 q10 4 12 11" stroke="#e8a85c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="50" r="34" fill="#ffe9dd"/><ellipse cx="60" cy="60" rx="14" ry="10.5" fill="#fff6ec"/><circle cx="49" cy="50" r="3.2" fill="#4a3a44"/><circle cx="71" cy="50" r="3.2" fill="#4a3a44"/><ellipse cx="60" cy="55" rx="4.5" ry="3.2" fill="#4a3a44"/><path d="M60 58 v3 M60 61 q-4 4 -8 1 M60 61 q4 4 8 1" stroke="#4a3a44" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M57 66 q3 6 6 0 q-0.5 6 -3 6 q-2.5 0 -3 -6" fill="#f28ba8"/></svg></span>
       <span class="body">
         <span class="ttl">恋愛タイプ診断 24問(8タイプ) <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -85,7 +99,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard" href="/group.html" style="border-left-color:#e0517f;background:linear-gradient(180deg,#fff,#fff6f9)">
+    <a class="dcard" data-cat="love" href="/group.html" style="border-left-color:#e0517f;background:linear-gradient(180deg,#fff,#fff6f9)">
       <span class="ico" id="ico0"></span>
       <span class="body">
         <span class="ttl">👥 グループ相性診断 <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -95,7 +109,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard" href="/lovetype.html">
+    <a class="dcard" data-cat="love" href="/lovetype.html">
       <span class="ico" id="ico1"></span>
       <span class="body">
         <span class="ttl">恋愛タイプ診断(16タイプ)</span>
@@ -105,7 +119,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard" href="/miari.html">
+    <a class="dcard" data-cat="love" href="/miari.html">
       <span class="ico" id="ico2"></span>
       <span class="body">
         <span class="ttl">脈あり診断(脈ありチェッカー)</span>
@@ -116,7 +130,7 @@ footer a{color:inherit}
     </a>
 
 
-    <a class="dcard" href="/nante-okuru.html">
+    <a class="dcard" data-cat="love" href="/nante-okuru.html">
       <span class="ico">💌</span>
       <span class="body">
         <span class="ttl">なんて送る？診断 <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -126,7 +140,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard vermil" href="/reunion.html">
+    <a class="dcard vermil" data-cat="love" href="/reunion.html">
       <span class="ico" id="ico3"></span>
       <span class="body">
         <span class="ttl">易で見る復縁診断</span>
@@ -136,7 +150,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard fuji" href="/hsp.html">
+    <a class="dcard fuji" data-cat="trait" href="/hsp.html">
       <span class="ico" id="ico4"></span>
       <span class="body">
         <span class="ttl">HSP気質チェック</span>
@@ -146,7 +160,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard fuji" href="/hsp-love.html">
+    <a class="dcard fuji" data-cat="trait" href="/hsp-love.html">
       <span class="ico" id="ico5"></span>
       <span class="body">
         <span class="ttl">HSP恋愛診断（繊細さんの恋愛タイプ）</span>
@@ -157,7 +171,7 @@ footer a{color:inherit}
     </a>
 
 
-    <a class="dcard fuji" href="/hsp-work.html">
+    <a class="dcard fuji" data-cat="work" href="/hsp-work.html">
       <span class="ico">🌿</span>
       <span class="body">
         <span class="ttl">HSP仕事診断（職場で疲れる繊細さんへ） <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -168,7 +182,7 @@ footer a{color:inherit}
     </a>
 
 
-    <a class="dcard fuji" href="/adhd-check.html">
+    <a class="dcard fuji" data-cat="trait" href="/adhd-check.html">
       <span class="ico">🌱</span>
       <span class="body">
         <span class="ttl">ADHD傾向チェック（大人の発達特性セルフチェック） <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -179,7 +193,7 @@ footer a{color:inherit}
     </a>
 
 
-    <a class="dcard fuji" href="/asd-check.html">
+    <a class="dcard fuji" data-cat="trait" href="/asd-check.html">
       <span class="ico">🧩</span>
       <span class="body">
         <span class="ttl">ASD傾向チェック（コミュニケーション特性チェック） <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -189,7 +203,7 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
-    <a class="dcard" href="/birthday.html" style="border-left-color:#2b3a67">
+    <a class="dcard" data-cat="love" href="/birthday.html" style="border-left-color:#2b3a67">
       <span class="ico" id="ico6"></span>
       <span class="body">
         <span class="ttl">生年月日占い <span style="font-size:10px;color:#fff;background:#2b3a67;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
@@ -199,6 +213,66 @@ footer a{color:inherit}
       <span class="arrow">›</span>
     </a>
 
+
+    <a class="dcard fuji" data-cat="love" href="/attachment.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">💗</span>
+      <span class="body">
+        <span class="ttl">愛着スタイル診断 <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">返信が遅いと不安になる、近づかれると離れたくなる。恋愛の距離感のクセが12問でわかります。</span>
+        <span class="meta">💗 12問・約2分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="dcard fuji" data-cat="love" href="/love-language.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">🌸</span>
+      <span class="body">
+        <span class="ttl">愛情表現タイプ診断 <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">言葉・時間・贈り物・行動・触れ合い。あなたが愛情を感じやすい表現タイプがわかります。</span>
+        <span class="meta">🌸 15問・約3分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="dcard fuji" data-cat="trait" href="/boundary.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">🌿</span>
+      <span class="body">
+        <span class="ttl">境界線チェック <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">断れない、合わせすぎて疲れる。境界線の傾向と無理のない断り方のヒント。</span>
+        <span class="meta">🌿 12問・約2分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="dcard fuji" data-cat="work" href="/communication.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">💬</span>
+      <span class="body">
+        <span class="ttl">コミュニケーション癖チェック <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">察してほしい、言いすぎる、黙ってしまう。仕事と恋愛の伝え方のクセ。</span>
+        <span class="meta">💬 12問・約2分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="dcard fuji" data-cat="trait" href="/recovery.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">🍵</span>
+      <span class="body">
+        <span class="ttl">回復タイプ診断 <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">一人時間・体・感覚・対話。疲れた時の戻し方がわかる診断。</span>
+        <span class="meta">🍵 12問・約2分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="dcard fuji" data-cat="trait" href="/self-esteem.html">
+      <span class="ico" style="font-size:34px;text-align:center;line-height:56px">🌱</span>
+      <span class="body">
+        <span class="ttl">自己肯定感の波チェック <span style="font-size:10px;color:#fff;background:#e0517f;border-radius:6px;padding:2px 6px;vertical-align:middle">NEW</span></span>
+        <span class="desc">比べる時、失敗した時、認められない時。下がりやすい場面と声かけのヒント。</span>
+        <span class="meta">🌱 12問・約2分</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
   </div>
 
   <a class="dcard" href="/profile.html" style="border-left-color:#ef6f9c;background:linear-gradient(180deg,#fff,#fff6f9)">
@@ -249,6 +323,38 @@ document.getElementById("ico4").innerHTML=ICONS.hsp;
 document.getElementById("ico5").innerHTML=ICONS.hsplove;
 document.getElementById("ico6").innerHTML='<svg viewBox="0 0 120 120"><path d="M60 10 l10 26 h28 l-22 18 8 28 -24-16 -24 16 8-28 -22-18 h28z" fill="#e8b13f"/></svg>';
 document.getElementById("miniHeros").innerHTML=ICONS.love+ICONS.hsp+ICONS.reunion;
+</script>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  var cards=document.querySelectorAll('#diagGrid .dcard');
+  var search=document.getElementById('diagSearch');
+  var noResult=document.getElementById('noResult');
+  var current='all';
+  function apply(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat=(current==='all'||c.getAttribute('data-cat')===current);
+      var okQ=(!q||c.textContent.toLowerCase().indexOf(q)>=0);
+      var show=okCat&&okQ;
+      c.classList.toggle('hide',!show);
+      if(show)shown++;
+    });
+    noResult.style.display=shown?'none':'block';
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      current=t.getAttribute('data-tab');
+      apply();
+    });
+  });
+  search.addEventListener('input',apply);
+  apply();
+})();
 </script>
 </body>
 </html>
