@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>掛け算プロフィール｜診断結果を組み合わせて見る｜ラブグラム</title>
+<meta name="description" content="恋愛タイプ・HSP・ADHD傾向・ASD傾向など、ラブグラムの診断結果を組み合わせて、自分専用のプロフィールとして読めます。結果はこの端末の中だけに保存されます。">
+<meta property="og:title" content="掛け算プロフィール｜ラブグラム"><meta property="og:description" content="診断結果を組み合わせて、自分専用の読み物に。保存はこの端末の中だけ。"><meta property="og:type" content="website"><meta property="og:url" content="https://www.lovegram.jp/profile.html"><meta property="og:image" content="https://lovegram.jp/ogp-v2.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B8HK63MTRE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-B8HK63MTRE');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>:root{--cream:#fff8ec;--ink:#4b2e2a;--pink:#ef6f9c;--pink-soft:#ffe4ec;--mint:#bfe8d8;--muted:#8a6a5f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(60vw 40vw at 100% 0,#ffeef4,transparent 55%),var(--cream);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;line-height:1.85}main{max-width:640px;margin:auto;padding:28px 20px 72px}.brand{text-align:center;letter-spacing:.4em;color:#c24d74;font-weight:900}.band{display:inline-block;background:var(--mint);border-radius:999px;padding:5px 16px;font-weight:900}h1{font-size:clamp(28px,7vw,40px);line-height:1.4;margin:.4em 0}h2{font-size:20px;margin:0 0 10px}.card{background:#fff;border:2px solid #f3d9c8;border-radius:24px;padding:22px;margin:20px 0;box-shadow:0 12px 30px rgba(239,111,156,.12)}.note,small{color:var(--muted)}.btn{display:block;width:100%;text-align:center;background:linear-gradient(135deg,var(--pink),#ff8fb3);color:#fff;border:0;border-radius:999px;padding:15px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;margin:10px 0}.btn.sub{background:#fff;color:var(--ink);border:2px solid #f2a7b8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}.rcard{background:var(--pink-soft);border-radius:18px;padding:14px 16px}.rcard .d{font-size:12px;color:#c24d74;font-weight:900}.rcard .n{font-weight:900;font-size:17px;line-height:1.5}.rcard .m{font-size:12px;color:var(--muted)}.todo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f3d9c8}.todo a{color:#c24d74;font-weight:900;text-decoration:none;white-space:nowrap}select{font:inherit;padding:10px;border:2px solid #f3d9c8;border-radius:12px;background:#fff;margin:4px 8px 4px 0}.combo{background:#f2fbf6;border:2px solid var(--mint);border-radius:18px;padding:16px 18px;margin:14px 0}.combo h3{margin:0 0 6px;font-size:17px}.danger{background:#fff;color:#b3261e;border:2px solid #e8b4ae}</style></head>
+<body><main>
+<p class="brand">LOVEGRAM</p>
+<p><span class="band">🧩 掛け算プロフィール</span></p>
+<h1>診断結果を組み合わせて、<br>自分専用の読み物に</h1>
+<p>恋愛タイプ、HSP、ADHD傾向、ASD傾向。診断を終えるたびに結果がここに集まって、組み合わせの読み物が増えていきます。</p>
+<p class="note">🔒 結果は<strong>この端末の中だけ</strong>に保存されます。サーバーには送信されません。いつでも下のボタンで全部消せます。</p>
+
+<div class="card">
+<h2>あなたの結果 <span id="countLabel" class="note"></span></h2>
+<div id="results" class="grid"></div>
+<p id="emptyMsg" class="note" style="display:none">まだ結果がありません。まずは下のおすすめ診断からどうぞ。終わると自動でここに集まります。</p>
+</div>
+
+<div class="card" id="comboCard" style="display:none">
+<h2>組み合わせの読み物</h2>
+<div id="combos"></div>
+</div>
+
+<div class="card">
+<h2>次にやるおすすめ</h2>
+<div id="nextBox"></div>
+<h2 style="margin-top:22px">まだの診断</h2>
+<div id="todoList"></div>
+</div>
+
+<div class="card">
+<h2>場面の寄せ方（任意）</h2>
+<p class="note">選ぶと読み物の場面が少し寄ります。選ばなくても全部使えます。これもこの端末の中だけに保存されます。</p>
+<label>年齢層 <select id="ageSel"><option value="">答えない</option><option value="10s">10代</option><option value="20s">20代</option><option value="30s">30代</option><option value="40s">40代以上</option></select></label>
+<label>性別 <select id="genderSel"><option value="">答えない</option><option value="female">女性</option><option value="male">男性</option><option value="other">その他</option></select></label>
+<p id="sceneLine" class="note"></p>
+</div>
+
+<div class="card">
+<h2>もっと深く読む</h2>
+<p>結果を「相手に送れる言葉」に変える文例集を無料でお渡ししています。</p>
+<a class="btn" id="giftBtn" href="/gift.html?utm_source=profile&utm_medium=page">無料で文例集を受け取る</a>
+<a class="btn sub" id="bookBtn" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener">Kindle本『恋愛タイプ診断 24問』¥480</a>
+<button class="btn sub" id="shareBtn" type="button">プロフィールをシェアする</button>
+</div>
+
+<div class="card">
+<h2>保存データの管理</h2>
+<p class="note">HSP・ADHD・ASDの傾向チェックは医学的な診断ではなく、場面での傾向の目安です。困りごとが強い場合は医療機関・専門家へご相談ください。</p>
+<button class="btn danger" id="deleteBtn" type="button">保存した結果を全部消す</button>
+</div>
+
+<p class="note" style="text-align:center"><a href="/" style="color:#c24d74;font-weight:900">トップへ戻る</a></p>
+</main>
+<script>
+var DIAGS=[
+ {id:"lovetype24",label:"恋愛タイプ診断 24問",url:"/lovetype24.html",group:"love"},
+ {id:"lovetype",label:"16タイプ恋愛診断",url:"/lovetype.html",group:"love"},
+ {id:"miari",label:"脈あり診断",url:"/miari.html",group:"love"},
+ {id:"hsp",label:"HSP気質チェック",url:"/hsp.html",group:"trait"},
+ {id:"hsp-love",label:"HSP恋愛診断",url:"/hsp-love.html",group:"trait"},
+ {id:"hsp-work",label:"HSP×仕事",url:"/hsp-work.html",group:"work"},
+ {id:"adhd-check",label:"ADHD傾向チェック",url:"/adhd-check.html",group:"trait"},
+ {id:"adhd-work",label:"ADHD×仕事",url:"/adhd-work.html",group:"work"},
+ {id:"adhd-love",label:"ADHD×恋愛",url:"/adhd-love.html",group:"love"},
+ {id:"asd-check",label:"ASD傾向チェック",url:"/asd-check.html",group:"trait"},
+ {id:"asd-work",label:"ASD×仕事",url:"/asd-work.html",group:"work"},
+ {id:"asd-love",label:"ASD×恋愛",url:"/asd-love.html",group:"love"}
+];
+var KEY="lovegram_profile_v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};}}
+function save(p){try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var profile=load();profile.results=profile.results||{};
+var done=DIAGS.filter(function(d){return profile.results[d.id];});
+var todo=DIAGS.filter(function(d){return !profile.results[d.id];});
+if(window.gtag)gtag("event","profile_view",{result_count:done.length});
+
+document.getElementById("countLabel").textContent="（"+done.length+" / "+DIAGS.length+" 診断）";
+var rBox=document.getElementById("results");
+if(done.length===0){document.getElementById("emptyMsg").style.display="block";}
+done.forEach(function(d){
+  var r=profile.results[d.id];
+  var div=document.createElement("div");div.className="rcard";
+  div.innerHTML='<div class="d">'+esc(d.label)+'</div><div class="n">'+esc(r.result_name||r.result_type||"")+'</div><div class="m">'+(r.score!=null?"スコア "+esc(r.score)+" ・ ":"")+esc(r.date||"")+'</div><div class="m"><a href="'+d.url+'" style="color:#c24d74;font-weight:700">もう一度やる</a></div>';
+  rBox.appendChild(div);
+});
+
+function has(ids){return ids.some(function(id){return !!profile.results[id];});}
+var combos=[];
+if(has(["hsp","hsp-love","hsp-work"])&&has(["adhd-check","adhd-work","adhd-love"]))
+  combos.push({t:"HSP傾向 × ADHD傾向",b:"刺激に敏感で疲れやすいのに、頭の中は忙しく動き続ける組み合わせ。休みたいのに休まらない感覚が出やすいので、「刺激を減らす」と「頭の中を外に出す（メモ・声に出す）」をセットにすると楽になりやすいです。"});
+if(has(["hsp","hsp-love","hsp-work"])&&has(["asd-check","asd-work","asd-love"]))
+  combos.push({t:"HSP傾向 × ASD傾向",b:"空気や音に敏感で、予定変更や曖昧な指示でも疲れやすい組み合わせ。先に「今日の流れ」と「一人の回復時間」を決めておくと、消耗をかなり減らせます。"});
+if(has(["adhd-check","adhd-work","adhd-love"])&&has(["asd-check","asd-work","asd-love"]))
+  combos.push({t:"ADHD傾向 × ASD傾向",b:"衝動的に動きたい気持ちと、決まったやり方を守りたい気持ちが同居する組み合わせ。ルーティンの骨組みだけ固定して、中身は自由にすると両方が活きます。"});
+if(has(["lovetype24"])&&has(["hsp","hsp-love","adhd-check","adhd-love","asd-check","asd-love"]))
+  combos.push({t:"恋愛タイプ × 特性",b:"あなたの恋愛タイプの「好きのカタチ」に、特性の疲れやすさが重なります。距離を取りたくなった時は、気持ちが冷めたのではなく回復が必要なだけ、ということも多いです。その一言を先に伝えておくとすれ違いが減ります。"});
+if(has(["hsp-work","adhd-work","asd-work"])&&has(["hsp-love","adhd-love","asd-love","lovetype24"]))
+  combos.push({t:"仕事の顔 × 恋愛の顔",b:"仕事で消耗した分が、恋愛の余裕を削る組み合わせ。平日の連絡は短く、休日にちゃんと、みたいなリズムを相手と共有できると長続きしやすくなります。"});
+if(has(["miari"])&&has(["lovetype24"]))
+  combos.push({t:"脈あり × 恋愛タイプ",b:"相手のサインの読み方と、自分の進め方の両方が見えてきました。脈の温度に合わせて、自分のタイプの得意な伝え方を使うのが一番自然です。"});
+if(has(["lovetype"])&&has(["lovetype24"]))
+  combos.push({t:"16タイプ × 恋愛タイプ24問",b:"性格の土台と恋愛の進め方、2つのレンズが揃いました。普段の自分と恋愛中の自分で違う顔が出ていたら、そこがあなたの伸びしろです。"});
+if(done.length>=5)
+  combos.push({t:"プロフィールが育ってきました",b:"診断が"+done.length+"件集まりました。単体の結果より、組み合わせで読む方が「自分の取扱説明書」に近づきます。疲れた時に読み返すと、回復の手がかりになります。"});
+if(combos.length){
+  document.getElementById("comboCard").style.display="block";
+  var cBox=document.getElementById("combos");
+  combos.forEach(function(c){
+    var div=document.createElement("div");div.className="combo";
+    div.innerHTML="<h3>"+esc(c.t)+"</h3><p style='margin:0'>"+esc(c.b)+"</p>";
+    cBox.appendChild(div);
+  });
+}
+
+var nextBox=document.getElementById("nextBox");
+if(todo.length){
+  var n=todo[0];
+  nextBox.innerHTML='<p style="margin-top:0">次は「<strong>'+esc(n.label)+'</strong>」がおすすめです。結果が増えると組み合わせの読み物も増えます。</p><a class="btn" href="'+n.url+'" data-cta="next_diagnosis">診断をはじめる</a>';
+}else{
+  nextBox.innerHTML='<p style="margin-top:0">全部の診断が揃いました 🎉 プロフィール完成です。</p>';
+}
+var tBox=document.getElementById("todoList");
+if(!todo.length){tBox.innerHTML='<p class="note">ありません</p>';}
+todo.forEach(function(d){
+  var div=document.createElement("div");div.className="todo";
+  div.innerHTML="<span>"+esc(d.label)+"</span><a href='"+d.url+"' data-cta='todo_diagnosis'>やる ›</a>";
+  tBox.appendChild(div);
+});
+
+var ageSel=document.getElementById("ageSel"),genderSel=document.getElementById("genderSel"),scene=document.getElementById("sceneLine");
+ageSel.value=profile.age||"";genderSel.value=profile.gender||"";
+function sceneText(){
+  var a=ageSel.value;
+  var map={"10s":"学校や友達関係の場面を中心に読むと当てはまりやすい時期です。","20s":"仕事と恋愛の両方が動き出す時期。疲れの配分を意識すると楽になります。","30s":"仕事の責任と私生活の両立がテーマになりやすい時期です。","40s":"回復の質が効いてくる時期。無理の利きにくさは、整える合図です。"};
+  scene.textContent=map[a]||"";
+}
+sceneText();
+function persistPrefs(){profile.age=ageSel.value;profile.gender=genderSel.value;save(profile);sceneText();}
+ageSel.addEventListener("change",persistPrefs);
+genderSel.addEventListener("change",persistPrefs);
+
+document.querySelectorAll("[data-cta]").forEach(function(el){
+  el.addEventListener("click",function(){if(window.gtag)gtag("event","cta_click",{cta:el.getAttribute("data-cta"),result_count:done.length});});
+});
+document.getElementById("giftBtn").addEventListener("click",function(){if(window.gtag)gtag("event","gift_cta_click",{source:"profile"});});
+document.getElementById("bookBtn").addEventListener("click",function(){if(window.gtag)gtag("event","amazon_click",{source:"profile"});});
+document.getElementById("shareBtn").addEventListener("click",function(){
+  if(window.gtag)gtag("event","profile_share_click",{result_count:done.length});
+  var names=done.map(function(d){return profile.results[d.id].result_name;}).filter(Boolean).slice(0,3).join(" × ");
+  var text="私の掛け算プロフィールは"+(names?"「"+names+"」":"")+"でした🧩 診断結果を組み合わせて読めるよ→ https://www.lovegram.jp/profile.html #ラブグラム";
+  if(navigator.share){navigator.share({text:text}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){alert("シェア文をコピーしました");});}
+});
+document.getElementById("deleteBtn").addEventListener("click",function(){
+  if(!confirm("保存した診断結果を全部消しますか？"))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+});
+</script></body></html>

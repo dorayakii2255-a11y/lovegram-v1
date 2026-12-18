@@ -65,6 +65,7 @@ document.getElementById('showBtn').onclick=function(){
  t.tips.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
  document.getElementById('result').style.display='block';
  if(window.gtag)gtag("event","diagnosis_complete",{diagnosis:"adhd-love",result_type:top,score:total});
+ if(window.lovegramSaveProfile)lovegramSaveProfile("adhd-love",top,t.name,total);
  window._rName=t.name;
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 };
@@ -76,4 +77,4 @@ document.getElementById('shareBtn').onclick=function(){
  else{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');}
 };
 document.getElementById('giftBtn').onclick=function(){if(window.gtag)gtag("event","gift_cta_click",{source:"adhd-love_result"});};
-</script></body></html>
+</script><script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script></body></html>
