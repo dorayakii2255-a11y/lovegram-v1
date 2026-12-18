@@ -11,9 +11,9 @@ gtag('config', 'G-B8HK63MTRE');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>脈あり診断【無料】12問であの人の脈ありレベルをチェック|ラブグラム</title>
-<meta name="description" content="片思い中のあなたへ。12の質問で、気になる相手の脈ありレベルを診断します。無料・約2分・登録不要。">
-<meta property="og:title" content="脈ありチェッカー|ラブグラム">
+<title>脈あり診断【無料】12問で脈ありサインをチェック|ラブグラム</title>
+<meta name="description" content="脈ありサインは出てる?LINEの返信・目が合う頻度・距離の縮まり方など12の質問で、気になる相手の脈あり度を診断。無料・約2分・登録不要。結果は断定ではなく「脈の温度」としてお伝えします。">
+<meta property="og:title" content="脈あり診断|12問で脈ありサインをチェック|ラブグラム">
 <meta property="og:description" content="12の質問で、気になる相手の脈ありレベルを診断します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lovegram.jp/miari.html">
@@ -83,11 +83,11 @@ footer a{color:inherit}
   <!-- 表紙 -->
   <section class="screen active" id="scr-top">
     <p class="brand"><a href="/">LOVEGRAM</a></p>
-    <h1>あの人の気持ち、<br><span class="accent">脈あり度</span>を診断</h1>
-    <p class="lede">片思い中のあなたへ。12の質問で、<br>気になる相手からの脈ありレベルをチェックします。</p>
+    <h1><span class="accent">脈あり診断</span><br>あの人の脈ありサイン、<br>出てる?</h1>
+    <p class="lede">片思い中のあなたへ。LINEの返信、目が合う頻度、二人きりの時間。<br>12の質問で、気になる相手の脈ありサインをチェックします。</p>
     <div class="card">
       <span class="seal">脈ありチェッカー</span>
-      <p style="font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:.08em;color:var(--muted)">LINEの返信、目が合う頻度、さりげない気づかい。<br>普段の行動から、脈ありレベルをレーダーが読み取ります。</p>
+      <p style="font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:.08em;color:var(--muted)">LINEの返信、目が合う頻度、さりげない気づかい。<br>普段の行動から、脈ありレベルをレーダーが読み取ります。視線や距離、自分から話してくれるかどうか——好意のサインとして知られる行動をもとにした質問です。結果は断定ではなく「今の脈の温度」として受け取ってください。</p>
     </div>
     <button class="btn" id="start">診断をはじめる(無料・約2分)</button>
     <p class="note">結果はその場で表示されます。登録は不要です。</p>
@@ -104,6 +104,7 @@ footer a{color:inherit}
     <button class="choice" id="opt0"></button>
     <button class="choice" id="opt1"></button>
     <button class="choice" id="opt2"></button>
+    <button class="choice" id="opt3"></button>
     <button class="backbtn" id="back" hidden>← ひとつ前の質問に戻る</button>
   </section>
 
@@ -130,7 +131,9 @@ footer a{color:inherit}
     <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
     <button class="btn ghost" id="share">結果をテキストでシェアする</button>
     <button class="btn ghost" id="retry">もう一度診断する</button>
-    <a class="cross" href="/lovetype.html">🌸 自分の恋愛タイプも診断してみる</a>
+    <a class="btn" id="giftCta" href="/gift.html?utm_source=miari&utm_medium=result" style="text-decoration:none;text-align:center">🎁 無料文例集「相手に送れる言葉」を受け取る</a>
+    <p class="note">登録不要。そのまま開けます。</p>
+    <a class="cross" href="/lovetype24.html">🌸 自分の恋愛タイプも診断してみる(24問・8タイプ)</a>
     <a class="cross" href="/reunion.html">🀄 易で見る復縁診断もやってみる</a>
     <p class="note">この診断はエンタメ目的です。恋愛の可能性を保証するものではありません。</p>
   </section>
@@ -289,7 +292,7 @@ function renderQ(){
   const q=QUESTIONS[idx];
   $("qnum").textContent="Q"+(idx+1);
   $("qtext").textContent=q.q;
-  for(let i=0;i<3;i++){
+  for(let i=0;i<4;i++){
     const el=$("opt"+i);
     if(q.opts[i]){el.textContent=q.opts[i];el.style.display="block";}
     else{el.style.display="none";}
@@ -321,6 +324,7 @@ function showResult(){
   requestAnimationFrame(()=>{$("rMeter").style.width=pct+"%";});
   window._resultText="脈ありチェッカーで診断したら「"+lv.name+"」("+pct+"%)でした🌸\nあなたも診断してみて→ https://lovegram.jp/miari.html\n#ラブグラム #脈あり診断";
   window._shareData=[lv.name,pct+"%",CH[lv.face]];
+  if(typeof gtag==="function")gtag("event","diagnosis_complete",{diagnosis:"miari",result_type:lv.name,score:pct});
 }
 async function shareResult(){
   const text=window._resultText||"脈ありチェッカー https://lovegram.jp/miari.html";
@@ -328,14 +332,16 @@ async function shareResult(){
   try{await navigator.clipboard.writeText(text);alert("結果をコピーしました。SNSに貼り付けてシェアできます!");}
   catch(e){alert(text);}
 }
-function reset(){idx=0;answers.length=0;renderQ();show("scr-q");}
-$("start").addEventListener("click",()=>{renderQ();show("scr-q");});
+function reset(){idx=0;answers.length=0;if(typeof gtag==="function")gtag("event","diagnosis_start",{diagnosis:"miari",source:"retry"});renderQ();show("scr-q");}
+$("start").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","diagnosis_start",{diagnosis:"miari"});renderQ();show("scr-q");});
 $("opt0").addEventListener("click",()=>answer(0));
 $("opt1").addEventListener("click",()=>answer(1));
 $("opt2").addEventListener("click",()=>answer(2));
+$("opt3").addEventListener("click",()=>answer(3));
 $("back").addEventListener("click",goBack);
-$("share").addEventListener("click",shareResult);
-$("shareImg").addEventListener("click",()=>shareImageResult(...window._shareData));
+$("share").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",method:"text"});shareResult();});
+$("shareImg").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",method:"image"});shareImageResult(...window._shareData);});
+$("giftCta").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","gift_cta_click",{source:"miari_result"});});
 $("retry").addEventListener("click",reset);
 </script>
 </body>
