@@ -136,6 +136,13 @@ footer a{color:inherit}
         <p id="pComment"></p>
       </div>
     </div>
+    <div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>💌 大切な人に、生年月日占いを送ってみる</strong></p><p class="note"><small>あなたの結果が相手に自動で送られることはありません。</small></p><textarea id="inviteText" rows="4" style="width:100%;border:2px solid #f3d9c8;border-radius:16px;padding:12px;font:inherit;box-sizing:border-box">生年月日占いをやってみたら、恋愛運と相性が分かって面白かった🌸 よかったら、あなたもどうぞ→ https://www.lovegram.jp/birthday.html</textarea><button class="btn" id="inviteSend" type="button">💌 この文で相手に送る</button><button class="btn ghost" id="inviteCopyBtn" type="button">文をコピーする</button></div>
+<div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>🌸 今日そのまま送れる、ひとこと文例</strong></p><p id="flowExample">「今日はありがとう。一緒にいるとほっとするよ」</p><button class="btn ghost" id="flowCopy" type="button">この文例をコピーする</button>
+<a class="btn" id="giftBtn" href="gift.html?utm_source=birthday&utm_medium=result">無料特典「送れる言葉」文例集を受け取る</a><p class="note"><small>登録不要。そのまま開けます。</small></p></div>
+<div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>🧩 結果を掛け算プロフィールに貯める</strong></p><p class="note"><small>他の診断と組み合わせると、自分専用の読み物になります。結果はこの端末の中だけに保存されます。</small></p>
+<a class="btn ghost" id="profileCta" href="profile.html">🧩 掛け算プロフィールで見る</a></div>
+<div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>📖 気持ちの伝え方を、もっと深く</strong></p><p class="note"><small>本『恋愛タイプ診断 24問』（Kindle版480円）では、タイプ別の距離の取り方と、そのまま送れる文例をまとめています。</small></p>
+<a class="btn ghost flowAmazon" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener">Kindleで読む（480円）</a></div>
     <button class="btn" id="share">結果をシェアする</button>
     <button class="btn ghost" id="retry">もう一度占う</button>
     <a class="cross" href="/lovetype.html">🌸 恋愛タイプ診断(16タイプ)もやってみる</a>
@@ -284,5 +291,23 @@ $("start").addEventListener("click",doFortune);
 $("share").addEventListener("click",shareResult);
 $("retry").addEventListener("click",()=>{$("birthInput").value="";$("partnerInput").value="";show("scr-top");});
 </script>
+<script>(function(){var DIAG="birthday";
+function rt(){try{var p=JSON.parse(localStorage.getItem("lovegram_profile_v1")||"{}");var r=(p.results||{})[DIAG];return r?r.result_type:undefined;}catch(e){return undefined;}}
+function ev(n,m){if(window.gtag)gtag("event",n,Object.assign({diagnosis:DIAG,result_type:rt(),source:DIAG+"_result"},m||{}));}
+var is=document.getElementById('inviteSend');
+if(is)is.onclick=function(){var ta=document.getElementById('inviteText');ev("share_click",{method:"invite"});if(navigator.share){navigator.share({text:ta.value}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){alert("招待文をコピーしました。LINEやDMに貼って送ってね!");});}};
+var ic=document.getElementById('inviteCopyBtn');
+if(ic)ic.onclick=function(){var ta=document.getElementById('inviteText');ev("share_click",{method:"invite_copy"});if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){alert("招待文をコピーしました");});else{ta.select();document.execCommand("copy");alert("招待文をコピーしました");}};
+var fc=document.getElementById('flowCopy');
+if(fc)fc.onclick=function(){ev("share_click",{method:"example_copy"});var t=document.getElementById('flowExample').textContent.replace(/^「|」$/g,"");if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){fc.textContent="コピーしました ✓";setTimeout(function(){fc.textContent="この文例をコピーする";},2000);});};
+var gb=document.getElementById('giftBtn');
+if(gb)gb.onclick=function(){ev("gift_cta_click",{method:"gift"});};
+var pc=document.getElementById('profileCta');
+if(pc)pc.addEventListener('click',function(){ev("cta_click",{cta:"profile"});});
+document.querySelectorAll('a.flowAmazon').forEach(function(a){a.onclick=function(){ev("amazon_click",{method:"amazon"});};});
+['share','shareBtn','shareImg'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){ev("share_click",{method:id==="shareImg"?"image":"text"});});});
+var inv=document.getElementById('invite');
+if(inv)inv.addEventListener('click',function(){ev("share_click",{method:"invite"});});
+})();</script>
 </body>
 </html>

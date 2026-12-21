@@ -340,7 +340,14 @@ footer{margin-top:40px;text-align:center;font-size:11px;color:var(--muted)}
     </div>
 
     <button class="btn" id="invite">💌 気になる人と相性診断する</button>
+    <p class="note"><small>あなたの結果が相手に自動で送られることはありません。</small></p>
     <a class="btn ghost" href="/group.html" style="text-decoration:none;text-align:center">👥 みんなでグループ相性診断する</a>
+    <div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>🌸 今日そのまま送れる、ひとこと文例</strong></p><p id="flowExample">「今日はありがとう。話せてすごく楽しかった。またゆっくり話したいな」</p><button class="btn ghost" id="flowCopy" type="button">この文例をコピーする</button>
+<a class="btn" id="giftBtn" href="gift.html?utm_source=lovetype&utm_medium=result">無料特典「送れる言葉」文例集を受け取る</a><p class="note"><small>登録不要。そのまま開けます。</small></p></div>
+<div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>🧩 結果を掛け算プロフィールに貯める</strong></p><p class="note"><small>他の診断と組み合わせると、自分専用の読み物になります。結果はこの端末の中だけに保存されます。</small></p>
+<a class="btn ghost" id="profileCta" href="profile.html">🧩 掛け算プロフィールで見る</a></div>
+<div class="sample" style="background:#ffe4ec;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left"><p style="margin-top:0"><strong>📖 気持ちの伝え方を、もっと深く</strong></p><p class="note"><small>本『恋愛タイプ診断 24問』（Kindle版480円）では、タイプ別の距離の取り方と、そのまま送れる文例をまとめています。</small></p>
+<a class="btn ghost flowAmazon" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener">Kindleで読む（480円）</a></div>
     <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
     <button class="btn ghost" id="share">結果をテキストでシェアする</button>
     <button class="btn ghost" id="retry">もう一度診断する</button>
@@ -823,5 +830,23 @@ $("shareImg").addEventListener("click",()=>shareImageResult(window._myKey));
 $("invite").addEventListener("click",inviteShare);
 $("retry").addEventListener("click",reset);
 </script>
-<script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script></body>
+<script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script><script>(function(){var DIAG="lovetype";
+function rt(){try{var p=JSON.parse(localStorage.getItem("lovegram_profile_v1")||"{}");var r=(p.results||{})[DIAG];return r?r.result_type:undefined;}catch(e){return undefined;}}
+function ev(n,m){if(window.gtag)gtag("event",n,Object.assign({diagnosis:DIAG,result_type:rt(),source:DIAG+"_result"},m||{}));}
+var is=document.getElementById('inviteSend');
+if(is)is.onclick=function(){var ta=document.getElementById('inviteText');ev("share_click",{method:"invite"});if(navigator.share){navigator.share({text:ta.value}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){alert("招待文をコピーしました。LINEやDMに貼って送ってね!");});}};
+var ic=document.getElementById('inviteCopyBtn');
+if(ic)ic.onclick=function(){var ta=document.getElementById('inviteText');ev("share_click",{method:"invite_copy"});if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){alert("招待文をコピーしました");});else{ta.select();document.execCommand("copy");alert("招待文をコピーしました");}};
+var fc=document.getElementById('flowCopy');
+if(fc)fc.onclick=function(){ev("share_click",{method:"example_copy"});var t=document.getElementById('flowExample').textContent.replace(/^「|」$/g,"");if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){fc.textContent="コピーしました ✓";setTimeout(function(){fc.textContent="この文例をコピーする";},2000);});};
+var gb=document.getElementById('giftBtn');
+if(gb)gb.onclick=function(){ev("gift_cta_click",{method:"gift"});};
+var pc=document.getElementById('profileCta');
+if(pc)pc.addEventListener('click',function(){ev("cta_click",{cta:"profile"});});
+document.querySelectorAll('a.flowAmazon').forEach(function(a){a.onclick=function(){ev("amazon_click",{method:"amazon"});};});
+['share','shareBtn','shareImg'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){ev("share_click",{method:id==="shareImg"?"image":"text"});});});
+var inv=document.getElementById('invite');
+if(inv)inv.addEventListener('click',function(){ev("share_click",{method:"invite"});});
+})();</script>
+</body>
 </html>
