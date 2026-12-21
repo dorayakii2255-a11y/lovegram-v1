@@ -15,10 +15,16 @@
     <div class="card" id="result"><h2 id="rTitle"></h2><p id="rLevel"></p><p id="rDesc"></p>
     <p>安定して近づける</p><div class="bar"><i id="bar_secure"></i></div><p>不安で近づきたい</p><div class="bar"><i id="bar_anxious"></i></div><p>距離を置きたい</p><div class="bar"><i id="bar_avoidant"></i></div><p>近づきたいのに怖い</p><div class="bar"><i id="bar_fearful"></i></div>
     <h3>ヒント</h3><ul id="rTips"></ul><p class="note"><small>※愛着スタイルは傾向の目安で、固定された性格や医学的な診断ではありません。相手や時期によって変わることもあります。</small></p>
+    <div class="sample"><p style="margin-top:0"><strong>💌 大切な人に、愛着スタイル診断を送ってみる</strong></p><p class="note"><small>あなたの結果が相手に自動で送られることはありません。</small></p><textarea id="inviteText" rows="4">愛着スタイル診断をやってみたら、自分の距離感のクセが分かって面白かった🌸 よかったら、あなたもやってみて。お互いのすれ違いのヒントになるかも。無理のないときにどうぞ→ https://www.lovegram.jp/attachment.html</textarea><button class="btn" id="inviteSend" type="button">💌 この文で相手に送る</button><button class="btn sub" id="inviteCopyBtn" type="button">文をコピーする</button></div>
+    <div class="sample"><p style="margin-top:0"><strong>🌸 今日そのまま送れる、ひとこと文例</strong></p><p id="flowExample">「返信が遅いと不安になっちゃうタイプみたい。急かしたいわけじゃないから、あなたのペースで大丈夫だよ」</p><button class="btn sub" id="flowCopy" type="button">この文例をコピーする</button>
+    <a class="btn" id="giftBtn" href="gift.html?utm_source=attachment&utm_medium=result">無料特典「送れる言葉」文例集を受け取る</a><p class="note"><small>登録不要。そのまま開けます。</small></p></div>
+    <div class="sample"><p style="margin-top:0"><strong>🧩 結果を掛け算プロフィールに貯める</strong></p><p class="note"><small>他の診断と組み合わせると、自分専用の読み物になります。結果はこの端末の中だけに保存されます。</small></p>
+    <a class="btn sub" id="profileCtaFlow" href="profile.html">🧩 掛け算プロフィールで見る</a></div>
+    <div class="sample"><p style="margin-top:0"><strong>📖 気持ちの伝え方を、もっと深く</strong></p><p class="note"><small>本『恋愛タイプ診断 24問』（Kindle版480円）では、タイプ別の距離の取り方と、そのまま送れる文例をまとめています。</small></p>
+    <a class="btn sub" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener">Kindleで読む（480円）</a></div>
     <button class="btn sub" id="shareBtn">結果をシェアする</button>
-    <a class="btn" id="giftBtn" href="gift.html?utm_source=attachment&utm_medium=result">無料特典「送れる言葉」文例集を受け取る</a>
-    <a class="btn sub" href="profile.html">🧩 結果を掛け算プロフィールで見る</a>
-    <a class="btn sub" href="lovetype24.html">恋愛タイプ診断24問で相性チェックへ</a><a class="btn sub" href="miari.html">脈あり診断へ</a><a class="btn sub" href="boundary.html">境界線チェックへ</a></div>
+    <a class="btn sub" href="lovetype24.html">恋愛タイプ診断24問で相性チェックへ</a><a class="btn sub" href="miari.html">脈あり診断へ</a><a class="btn sub" href="boundary.html">境界線チェックへ</a>
+    </div>
     <p class="note" style="text-align:center"><a href="/" style="color:#c24d74;font-weight:900">トップへ戻る</a></p>
     </main>
     <script>
@@ -79,7 +85,15 @@
     if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});}
     else{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');}
     };
-    document.getElementById('giftBtn').onclick=function(){if(window.gtag)gtag("event","gift_cta_click",{source:DIAG+"_result"});};
+    document.getElementById('giftBtn').onclick=function(){if(window.gtag)gtag("event","gift_cta_click",{diagnosis:DIAG,source:DIAG+"_result"});};
+
+    var inviteSend=document.getElementById('inviteSend');
+    if(inviteSend)inviteSend.onclick=function(){var ta=document.getElementById('inviteText');if(window.gtag)gtag("event","share_click",{diagnosis:DIAG,method:"invite"});if(navigator.share){navigator.share({text:ta.value}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){alert("招待文をコピーしました。LINEやDMに貼って送ってね!");});}};
+    var flowCopy=document.getElementById('flowCopy');
+    if(flowCopy)flowCopy.onclick=function(){if(window.gtag)gtag("event","share_click",{diagnosis:DIAG,method:"example_copy"});var t=document.getElementById('flowExample').textContent.replace(/^「|」$/g,"");if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){flowCopy.textContent="コピーしました ✓";setTimeout(function(){flowCopy.textContent="この文例をコピーする";},2000);});};
+    var pc=document.getElementById('profileCtaFlow');
+    if(pc)pc.onclick=function(){if(window.gtag)gtag("event","cta_click",{diagnosis:DIAG,cta:"profile",source:DIAG+"_result"});};
+    document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(function(a){a.onclick=function(){if(window.gtag)gtag("event","amazon_click",{diagnosis:DIAG,source:DIAG+"_result"});};});
     var inviteBtn=document.getElementById('inviteCopyBtn');
     if(inviteBtn)inviteBtn.onclick=function(){
     var ta=document.getElementById('inviteText');

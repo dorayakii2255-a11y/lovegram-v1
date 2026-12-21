@@ -90,6 +90,14 @@ h1 .accent2{color:var(--sakura)}
 .cross{display:block;text-align:center;font-size:13px;color:var(--fuji);margin-top:16px}
 footer{margin-top:36px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
+
+.flow-card{margin-top:18px;background:#fff;border:1.5px solid #f3d9e2;border-radius:14px;padding:18px}
+.flow-card h3{font-size:15px;margin:0 0 8px}
+.flow-card p{font-size:13.5px;line-height:1.85}
+.flow-example{background:#fff5f8;border:1px dashed #f2a7b8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.9;margin:10px 0}
+.flow-note{font-size:12px;color:#8a6a5f;line-height:1.8}
+.flow-small{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.flow-small>*{flex:1;min-width:140px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "繊細さんの恋愛診断", "url": "https://lovegram.jp/hsp-love.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "description": "HSP気質の人の恋愛タイプを8タイプで診断する無料ツール。結果は傾向の目安で医療的な診断ではありません。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "ラブグラム", "url": "https://lovegram.jp/"}}</script>
 <link rel="canonical" href="https://www.lovegram.jp/hsp-love.html">
@@ -158,10 +166,35 @@ footer a{color:inherit}
         <div class="axes" id="axes"></div>
       </div>
     </div>
-    <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
-    <button class="btn ghost" id="share">結果をテキストでシェアする</button>
-    <button class="btn ghost" id="retry">もう一度診断する</button>
-    <a class="btn" id="giftCta" href="/gift.html?utm_source=hsp-love&utm_medium=result" style="text-decoration:none;text-align:center">🎁 疲れない距離の取り方「送れる言葉」文例集【無料】</a>
+    <div class="flow-card">
+      <h3>💌 大切な人に、繊細さんの恋愛診断を送ってみる</h3>
+      <p>お互いの疲れやすいポイントが分かると、距離の取り方がすれ違いにくくなります。あなたの結果が相手に自動で送られることはありません。</p>
+      <textarea id="inviteText" rows="4" readonly style="width:100%;font-family:inherit;font-size:13px;line-height:1.8;background:#fff;border:1px solid #e3d9f2;border-radius:10px;padding:10px 12px;margin:10px 0;resize:none">繊細さんの恋愛診断をやってみたら、自分の疲れやすいポイントが分かって面白かった💜 よかったら、あなたもやってみて。お互いの距離感のヒントになるかも。無理のないときにどうぞ→ https://www.lovegram.jp/hsp-love.html</textarea>
+      <button class="btn" id="inviteSend" type="button">💌 この文で相手に送る</button>
+      <button class="btn ghost" id="inviteCopyBtn" type="button">文をコピーする</button>
+    </div>
+    <div class="flow-card">
+      <h3>🌿 疲れた日に、そのまま送れるひとこと</h3>
+      <div class="flow-example" id="flowExample">「今日は少し疲れちゃった。返信はゆっくりで大丈夫だよ。落ち着いたらまた話そうね」</div>
+      <button class="btn ghost" id="flowCopy" type="button">この文例をコピーする</button>
+      <a class="btn" id="giftCta" href="/gift.html?utm_source=hsp-love&utm_medium=result" style="text-decoration:none;text-align:center">🎁 疲れない距離の取り方「送れる言葉」文例集【無料】</a>
+      <p class="flow-note">登録不要。そのまま開けます。</p>
+    </div>
+    <div class="flow-card">
+      <h3>🧩 結果を掛け算プロフィールに貯める</h3>
+      <p>HSP傾向・恋愛タイプ・愛着スタイルを組み合わせると、自分専用の読み物になります。結果はこの端末の中だけに保存されます。</p>
+      <a class="btn ghost" id="profileCtaFlow" href="/profile.html" style="text-decoration:none;text-align:center">🧩 掛け算プロフィールで見る</a>
+    </div>
+    <div class="flow-card">
+      <h3>📖 気持ちの伝え方を、もっと深く</h3>
+      <p>本『恋愛タイプ診断 24問』（Kindle版480円）では、タイプ別の距離の取り方と、そのまま送れる文例をまとめています。</p>
+      <a class="btn" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Kindleで読む（480円）</a>
+    </div>
+    <div class="flow-small">
+      <button class="btn ghost" id="shareImg">🖼️ 画像でシェア</button>
+      <button class="btn ghost" id="share">テキストでシェア</button>
+      <button class="btn ghost" id="retry">もう一度診断する</button>
+    </div>
     <a class="cross" href="/lovetype24.html">🌸 恋愛タイプ診断24問（相性チェックつき）はこちら</a>
     <a class="cross" href="/miari.html">💗 あの人の脈あり診断はこちら</a>
     <a class="cross" href="/hsp.html">🌿 HSP気質チェックはこちら</a>
@@ -400,10 +433,10 @@ function showResult(){
   if(window.gtag)gtag("event","diagnosis_complete",{diagnosis:"hsp",page:"hsp-love",result_type:key,result_name:t.name});
   if(window.lovegramSaveProfile)lovegramSaveProfile("hsp-love",key,t.name,typeof devClamped!=="undefined"?devClamped:null);
   window._resultText="繊細さんの恋愛タイプ診断で「"+t.name+"」💜\n共感力偏差値"+devClamped+"・全体の約"+RARITY[key]+"%のタイプでした\nあなたの繊細な愛し方は?→ https://lovegram.jp/hsp-love.html\n#HSP恋愛 #繊細さん #ラブグラム";
-  window._shareData=[t.name,t.catch,CHARS[key],RARITY[key],devClamped];
+  window._shareData=[t.name,t.catch,CHARS[key],RARITY[key],devClamped];window._resultType=t.name;
 }
 async function shareResult(){
-  if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",method:"text"});
+  if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,method:"text"});
   const text=window._resultText||"繊細さんの恋愛タイプ診断 https://lovegram.jp/hsp-love.html";
   if(navigator.share){try{await navigator.share({text});return;}catch(e){}}
   try{await navigator.clipboard.writeText(text);alert("結果をコピーしました。SNSに貼り付けてシェアできます!");}
@@ -415,8 +448,13 @@ $("optA").addEventListener("click",()=>answer(true));
 $("optB").addEventListener("click",()=>answer(false));
 $("back").addEventListener("click",goBack);
 $("share").addEventListener("click",shareResult);
-$("shareImg").addEventListener("click",()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",method:"image"});shareImageResult(...window._shareData);});
-$("giftCta").addEventListener("click",()=>{if(window.gtag)gtag("event","gift_cta_click",{diagnosis:"hsp",page:"hsp-love"});});
+$("shareImg").addEventListener("click",()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,method:"image"});shareImageResult(...window._shareData);});
+$("inviteSend").addEventListener("click",async()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,method:"invite"});const t=$("inviteText").value;if(navigator.share){try{await navigator.share({text:t});return;}catch(e){}}try{await navigator.clipboard.writeText(t);alert("招待文をコピーしました。LINEやDMに貼って送ってね!");}catch(e){}});
+$("inviteCopyBtn").addEventListener("click",async()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,method:"invite_copy"});try{await navigator.clipboard.writeText($("inviteText").value);alert("招待文をコピーしました");}catch(e){$("inviteText").select();}});
+$("flowCopy").addEventListener("click",async()=>{if(window.gtag)gtag("event","share_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,method:"example_copy"});try{await navigator.clipboard.writeText($("flowExample").textContent.replace(/^「|」$/g,""));$("flowCopy").textContent="コピーしました ✓";setTimeout(()=>$("flowCopy").textContent="この文例をコピーする",2000);}catch(e){}});
+$("profileCtaFlow").addEventListener("click",()=>{if(window.gtag)gtag("event","cta_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,cta:"profile",source:"hsp-love_result"});});
+document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>{if(window.gtag)gtag("event","amazon_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,source:"hsp-love_result"});}));
+$("giftCta").addEventListener("click",()=>{if(window.gtag)gtag("event","gift_cta_click",{diagnosis:"hsp",page:"hsp-love",result_type:window._resultType,source:"hsp-love_result"});});
 $("retry").addEventListener("click",reset);
 </script>
 <script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script><section style="max-width:640px;margin:24px auto;padding:0 20px;font-size:14px;line-height:1.9"><h2 style="font-size:16px">よくある質問</h2><h3 style="font-size:14px;margin:14px 0 4px">Q. HSP恋愛診断は無料ですか？</h3><p style="margin:0">A. はい。12問・約2分で、無料・登録不要で受けられます。結果はその場で表示されます。</p><h3 style="font-size:14px;margin:14px 0 4px">Q. 回答や結果は保存されますか？</h3><p style="margin:0">A. 回答の処理はブラウザ内で完結し、サーバーへ送信・保存されません。掛け算プロフィールを使う場合も、結果はこの端末の中だけに保存されます。</p><h3 style="font-size:14px;margin:14px 0 4px">Q. 医学的な診断ですか？</h3><p style="margin:0">A. いいえ。傾向の目安を知るためのセルフチェックで、医学的な診断ではありません。困りごとが強く生活に支障がある場合は、医療機関や専門家へ相談してください。</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HSP恋愛診断は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。12問・約2分で、無料・登録不要で受けられます。結果はその場で表示されます。"}}, {"@type": "Question", "name": "回答や結果は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "回答の処理はブラウザ内で完結し、サーバーへ送信・保存されません。掛け算プロフィールを使う場合も、結果はこの端末の中だけに保存されます。"}}, {"@type": "Question", "name": "医学的な診断ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。傾向の目安を知るためのセルフチェックで、医学的な診断ではありません。困りごとが強く生活に支障がある場合は、医療機関や専門家へ相談してください。"}}]}</script>
