@@ -74,6 +74,14 @@ h1 .accent{color:var(--sakura)}
 .cross{display:block;text-align:center;font-size:13px;color:var(--sakura);margin-top:16px}
 footer{margin-top:36px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
+
+.flow-card{margin-top:18px;background:#fff;border:1.5px solid #f3d9e2;border-radius:14px;padding:18px}
+.flow-card h3{font-size:15px;margin:0 0 8px}
+.flow-card p{font-size:13.5px;line-height:1.85}
+.flow-example{background:#fff5f8;border:1px dashed #f2a7b8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.9;margin:10px 0}
+.flow-note{font-size:12px;color:#8a6a5f;line-height:1.8}
+.flow-small{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.flow-small>*{flex:1;min-width:140px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "脈あり診断(脈ありチェッカー)", "url": "https://lovegram.jp/miari.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "description": "12問で気になる相手の脈ありレベルを診断する無料ツール。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "ラブグラム", "url": "https://lovegram.jp/"}}</script>
 <link rel="canonical" href="https://www.lovegram.jp/miari.html">
@@ -129,11 +137,35 @@ footer a{color:inherit}
         <p id="rAdvice"></p>
       </div>
     </div>
-    <button class="btn" id="shareImg">🖼️ 結果を画像でシェアする</button>
-    <button class="btn ghost" id="share">結果をテキストでシェアする</button>
-    <button class="btn ghost" id="retry">もう一度診断する</button>
-    <a class="btn" id="giftCta" href="/gift.html?utm_source=miari&utm_medium=result" style="text-decoration:none;text-align:center">🎁 無料文例集「相手に送れる言葉」を受け取る</a>
-    <p class="note">登録不要。そのまま開けます。</p>
+    <div class="flow-card">
+      <h3>💌 気になる人に、恋愛タイプ診断を送ってみる</h3>
+      <p>ふたりの相性が見える診断です。下の文をそのままコピーして、LINEやDMで送れます。あなたの脈あり診断の結果が相手に自動で送られることはありません。</p>
+      <textarea class="invite-text" id="inviteText" rows="4" readonly style="width:100%;font-family:inherit;font-size:13px;line-height:1.8;background:#fff;border:1px solid #f3d9e2;border-radius:10px;padding:10px 12px;margin:10px 0;resize:none">恋愛タイプ診断やってみたら、自分の距離感のクセが分かって面白かった🌸 よかったら、あなたもやってみて。ふたりの相性も出るみたい💗 無理のないときにどうぞ→ https://www.lovegram.jp/lovetype24.html</textarea>
+      <button class="btn" id="inviteSend" type="button">💌 この文で相手に送る</button>
+      <button class="btn ghost" id="inviteCopyBtn" type="button">文をコピーする</button>
+    </div>
+    <div class="flow-card">
+      <h3>🌸 今日そのまま送れる、ひとこと文例</h3>
+      <div class="flow-example" id="flowExample">「最近どうしてる？ふと思い出して、声をかけてみたよ🌸」</div>
+      <button class="btn ghost" id="flowCopy" type="button">この文例をコピーする</button>
+      <a class="btn" id="giftCta" href="/gift.html?utm_source=miari&utm_medium=result" style="text-decoration:none;text-align:center">🎁 無料文例集「相手に送れる言葉」を受け取る</a>
+      <p class="flow-note">登録不要。そのまま開けます。</p>
+    </div>
+    <div class="flow-card">
+      <h3>🧩 結果を掛け算プロフィールに貯める</h3>
+      <p>恋愛タイプや愛着スタイルと組み合わせると、距離の詰め方がもっと見えてきます。結果はこの端末の中だけに保存されます。</p>
+      <a class="btn ghost" id="profileCtaFlow" href="/profile.html" style="text-decoration:none;text-align:center">🧩 掛け算プロフィールで見る</a>
+    </div>
+    <div class="flow-card">
+      <h3>📖 気持ちの伝え方を、もっと深く</h3>
+      <p>本『恋愛タイプ診断 24問』（Kindle版480円）では、タイプ別の距離の取り方と、そのまま送れる文例をまとめています。</p>
+      <a class="btn" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Kindleで読む（480円）</a>
+    </div>
+    <div class="flow-small">
+      <button class="btn ghost" id="shareImg">🖼️ 画像でシェア</button>
+      <button class="btn ghost" id="share">テキストでシェア</button>
+      <button class="btn ghost" id="retry">もう一度診断する</button>
+    </div>
     <a class="cross" href="/lovetype24.html">🌸 自分の恋愛タイプ診断＋相手との相性チェック(24問・8タイプ)</a>
     <a class="cross" href="/reunion.html">🀄 易で見る復縁診断もやってみる</a>
     <p class="note">この診断はエンタメ目的です。恋愛の可能性を保証するものではありません。</p>
@@ -324,7 +356,9 @@ function showResult(){
   show("scr-r");
   requestAnimationFrame(()=>{$("rMeter").style.width=pct+"%";});
   window._resultText="脈ありチェッカーで診断したら「"+lv.name+"」("+pct+"%)でした🌸\nあなたも診断してみて→ https://lovegram.jp/miari.html\n#ラブグラム #脈あり診断";
-  window._shareData=[lv.name,pct+"%",CH[lv.face]];
+  window._shareData=[lv.name,pct+"%",CH[lv.face]];window._resultType=lv.name;
+const FLOW_EX_MIARI={"静かなレーダー":"「最近どうしてる？ふと思い出して、声をかけてみたよ🌸」","かすかな反応":"「この前話してたの、面白かったな。また話せたら嬉しい」","反応あり圏内":"「一緒にいると楽しいから、また会えたらいいなと思ってる」"};
+const fe=document.getElementById("flowExample");if(fe)fe.textContent=FLOW_EX_MIARI[lv.name]||"「一緒にいると楽しい。また会える日、楽しみにしてるね」";
   if(typeof gtag==="function")gtag("event","diagnosis_complete",{diagnosis:"miari",result_type:lv.name,score:pct});
   if(window.lovegramSaveProfile)lovegramSaveProfile("miari",lv.name,lv.name,pct);
 }
@@ -341,9 +375,14 @@ $("opt1").addEventListener("click",()=>answer(1));
 $("opt2").addEventListener("click",()=>answer(2));
 $("opt3").addEventListener("click",()=>answer(3));
 $("back").addEventListener("click",goBack);
-$("share").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",method:"text"});shareResult();});
-$("shareImg").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",method:"image"});shareImageResult(...window._shareData);});
-$("giftCta").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","gift_cta_click",{source:"miari_result"});});
+$("share").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",result_type:window._resultType,method:"text"});shareResult();});
+$("shareImg").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",result_type:window._resultType,method:"image"});shareImageResult(...window._shareData);});
+$("inviteSend").addEventListener("click",async()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",result_type:window._resultType,method:"invite"});const t=$("inviteText").value;if(navigator.share){try{await navigator.share({text:t});return;}catch(e){}}try{await navigator.clipboard.writeText(t);alert("招待文をコピーしました。LINEやDMに貼って送ってね!");}catch(e){}});
+$("inviteCopyBtn").addEventListener("click",async()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",result_type:window._resultType,method:"invite_copy"});try{await navigator.clipboard.writeText($("inviteText").value);alert("招待文をコピーしました");}catch(e){$("inviteText").select();}});
+$("flowCopy").addEventListener("click",async()=>{if(typeof gtag==="function")gtag("event","share_click",{diagnosis:"miari",result_type:window._resultType,method:"example_copy"});try{await navigator.clipboard.writeText($("flowExample").textContent.replace(/^「|」$/g,""));$("flowCopy").textContent="コピーしました ✓";setTimeout(()=>$("flowCopy").textContent="この文例をコピーする",2000);}catch(e){}});
+$("profileCtaFlow").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","cta_click",{diagnosis:"miari",result_type:window._resultType,cta:"profile",source:"miari_result"});});
+document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","amazon_click",{diagnosis:"miari",result_type:window._resultType,source:"miari_result"});}));
+$("giftCta").addEventListener("click",()=>{if(typeof gtag==="function")gtag("event","gift_cta_click",{diagnosis:"miari",result_type:window._resultType,source:"miari_result"});});
 $("retry").addEventListener("click",reset);
 </script>
 <script>window.lovegramSaveProfile=function(d,t,n,s){try{var k="lovegram_profile_v1";var p=JSON.parse(localStorage.getItem(k)||"{}");p.results=p.results||{};p.results[d]={diagnosis:d,result_type:t,result_name:n,score:(s==null?null:s),date:new Date().toISOString().slice(0,10)};localStorage.setItem(k,JSON.stringify(p));}catch(e){}};(function(){function add(){var c=document.getElementById("result")||document.getElementById("scr-r");if(!c||document.getElementById("profileCta"))return;var d=document.createElement("div");d.style.cssText="margin:18px 0;text-align:center";d.innerHTML='<a id="profileCta" href="/profile.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid #f2a7b8;color:#5b3a2e;font-weight:700;text-decoration:none">🧩 結果を掛け算プロフィールで見る</a><div style="font-size:12px;color:#8a6d5f;margin-top:6px">結果はこの端末の中だけに保存されます</div>';c.appendChild(d);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script><section style="max-width:640px;margin:24px auto;padding:0 20px;font-size:14px;line-height:1.9"><h2 style="font-size:16px">よくある質問</h2><h3 style="font-size:14px;margin:14px 0 4px">Q. 脈あり診断は無料ですか？</h3><p style="margin:0">A. はい。12問・約2分で、無料・登録不要で受けられます。結果はその場で表示されます。</p><h3 style="font-size:14px;margin:14px 0 4px">Q. 回答や結果は保存されますか？</h3><p style="margin:0">A. 回答の処理はブラウザ内で完結し、サーバーへ送信・保存されません。掛け算プロフィールを使う場合も、結果はこの端末の中だけに保存されます。</p><h3 style="font-size:14px;margin:14px 0 4px">Q. 結果は断定的なものですか？</h3><p style="margin:0">A. いいえ。結果は傾向の目安で、相手や時期によって変わることもあります。自己理解や会話のきっかけとして使ってください。</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "脈あり診断は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。12問・約2分で、無料・登録不要で受けられます。結果はその場で表示されます。"}}, {"@type": "Question", "name": "回答や結果は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "回答の処理はブラウザ内で完結し、サーバーへ送信・保存されません。掛け算プロフィールを使う場合も、結果はこの端末の中だけに保存されます。"}}, {"@type": "Question", "name": "結果は断定的なものですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。結果は傾向の目安で、相手や時期によって変わることもあります。自己理解や会話のきっかけとして使ってください。"}}]}</script>

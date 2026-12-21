@@ -206,6 +206,14 @@ select.pselect:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .invite-box h4{font-size:15px;margin-bottom:6px;color:var(--ink)}
 .invite-box p{font-size:13px;line-height:1.8}
 .invite-text{width:100%;font-family:inherit;font-size:13px;line-height:1.8;color:var(--ink);background:#fff;border:1px solid #f3d9e2;border-radius:10px;padding:10px 12px;margin:10px 0;resize:none}
+
+.flow-card{margin-top:18px;background:#fff;border:1.5px solid #f3d9e2;border-radius:14px;padding:18px}
+.flow-card h3{font-size:15px;margin:0 0 8px}
+.flow-card p{font-size:13.5px;line-height:1.85}
+.flow-example{background:#fff5f8;border:1px dashed #f2a7b8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.9;margin:10px 0}
+.flow-note{font-size:12px;color:#8a6a5f;line-height:1.8}
+.flow-small{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.flow-small>*{flex:1;min-width:140px}
 .invite-steps{font-size:12.5px;color:var(--muted);text-align:left;line-height:1.9;margin-top:10px}
 footer{margin-top:40px;text-align:center;font-size:11px;color:var(--muted)}
 footer a{color:inherit}
@@ -291,6 +299,36 @@ footer a{color:inherit}
 <div class="tiebox" id="tieBox" hidden></div>
 </div>
 
+<!-- 相性チェック -->
+<div class="card compat" id="compatCard">
+<span class="seal">ふたりの相性</span>
+<div class="result-sec" style="margin-top:2px">
+<h3>気になる人との相性チェック</h3>
+<p style="font-size:13.5px">相手のタイプを選ぶと、本の相性マトリクス(8×8)で組み合わせをチェックできます。相手のタイプが分からないときは、診断を送って受けてもらうのがおすすめです。</p>
+</div>
+<div class="invite-box">
+<h4>💌 相手に送って、ふたりの相性を見る</h4>
+<p>下の文をそのままコピーして、LINEやDMで送れます。相手が診断すると、相手の画面でふたりの相性が表示されます。気軽にどうぞ、くらいの温度で大丈夫です。あなたの結果が相手に自動で送られることはありません。</p>
+<textarea class="invite-text" id="inviteText" rows="4" readonly></textarea>
+<button class="btn" id="invite" style="margin-top:0">💌 この文で相手に送る</button>
+<button class="btn ghost" id="copyInvite">文をコピーする</button>
+<p class="invite-steps">送り方：①上の文をコピー ②LINEやDMに貼って送る ③相手が24問に答えると相性が表示されます</p>
+</div>
+<p class="sellabel" style="margin-top:14px">あなたのタイプ</p>
+<select class="pselect" id="selMe"></select>
+<p class="sellabel">相手のタイプ</p>
+<select class="pselect" id="selYou"></select>
+<div id="compatResult" hidden>
+<div class="pair"><span id="cMe"></span><span class="heart">💗</span><span id="cYou"></span></div>
+<p class="pair-names" id="cNames"></p>
+<p class="sym-big" id="cSym"></p>
+<p class="sym-meaning" id="cMeaning"></p>
+<p class="sym-note" id="cNote" hidden></p>
+<p class="note" style="text-align:left">相性は「合う・合わない」の判定ではなく、「どこを工夫すればいいか」の地図です。64通りすべての組み合わせと、すれ違いやすい組み合わせで使える文例は、本『恋愛タイプ診断 24問』の相性マトリクスで読めます。</p>
+<a class="sub" href="/book.html" style="display:block;text-align:center;font-size:13px;color:var(--gold);margin-top:10px;font-weight:700">本の紹介ページを見る →</a>
+</div>
+</div>
+
 <!-- 無料特典への導線(funnel-2026-12-18) -->
 <div class="card" id="giftCard">
 <span class="seal">無料特典</span>
@@ -298,8 +336,19 @@ footer a{color:inherit}
 <h3>結果を「送れる言葉」に変える文例集</h3>
 <p style="font-size:14px">8タイプ×3場面の文例を、メール登録不要で無料でお渡ししています。自分のタイプの言葉を、そのまま相手に送れる形でどうぞ。</p>
 </div>
+<div class="flow-example" id="flowExample">今日のひとこと文例：「最近どうしてる？ふと思い出して、声をかけてみたよ🌸」</div>
+<button class="btn ghost" id="flowCopy" type="button">この文例をコピーする</button>
 <a class="btn" id="giftCta" href="/gift.html?utm_source=lovetype24&utm_medium=result" style="margin-top:18px">無料で文例集を受け取る</a>
 <p class="note">登録不要。そのまま開けます。</p>
+</div>
+
+<div class="card" id="profileCard">
+<span class="seal">掛け算プロフィール</span>
+<div class="result-sec" style="margin-top:2px">
+<h3>結果を貯めて、自分専用の読み物に</h3>
+<p style="font-size:14px">愛着スタイルやHSP傾向など、他の診断と組み合わせると、すれ違いやすい場面と伝え方がもっと立体的に見えます。結果はこの端末の中だけに保存されます。</p>
+</div>
+<a class="btn ghost" id="profileCtaFlow" href="/profile.html" style="margin-top:14px;text-decoration:none">🧩 掛け算プロフィールで見る</a>
 </div>
 
 <!-- 本への導線(funnel-page.md §2-3) -->
@@ -317,36 +366,6 @@ footer a{color:inherit}
 </div>
 <a class="btn goldbtn" href="https://www.amazon.co.jp/dp/B0HVBVYCD6" target="_blank" rel="noopener" style="margin-top:18px">Kindleで自分のタイプの章を読む</a>
 <p class="note">価格・Kindle Unlimitedの案内は<a href="/book.html">本の紹介ページ</a>にもまとめています。</p>
-</div>
-
-<!-- 相性チェック -->
-<div class="card compat" id="compatCard">
-<span class="seal">ふたりの相性</span>
-<div class="result-sec" style="margin-top:2px">
-<h3>気になる人との相性チェック</h3>
-<p style="font-size:13.5px">相手のタイプを選ぶと、本の相性マトリクス(8×8)で組み合わせをチェックできます。相手のタイプが分からないときは、診断を送って受けてもらうのがおすすめです。</p>
-</div>
-<p class="sellabel" style="margin-top:14px">あなたのタイプ</p>
-<select class="pselect" id="selMe"></select>
-<p class="sellabel">相手のタイプ</p>
-<select class="pselect" id="selYou"></select>
-<div id="compatResult" hidden>
-<div class="pair"><span id="cMe"></span><span class="heart">💗</span><span id="cYou"></span></div>
-<p class="pair-names" id="cNames"></p>
-<p class="sym-big" id="cSym"></p>
-<p class="sym-meaning" id="cMeaning"></p>
-<p class="sym-note" id="cNote" hidden></p>
-<p class="note" style="text-align:left">相性は「合う・合わない」の判定ではなく、「どこを工夫すればいいか」の地図です。64通りすべての組み合わせと、すれ違いやすい組み合わせで使える文例は、本『恋愛タイプ診断 24問』の相性マトリクスで読めます。</p>
-<a class="sub" href="/book.html" style="display:block;text-align:center;font-size:13px;color:var(--gold);margin-top:10px;font-weight:700">本の紹介ページを見る →</a>
-</div>
-<div class="invite-box">
-<h4>💌 相手に送って、ふたりの相性を見る</h4>
-<p>下の文をそのままコピーして、LINEやDMで送れます。相手が診断すると、相手の画面でふたりの相性が表示されます。気軽にどうぞ、くらいの温度で大丈夫です。</p>
-<textarea class="invite-text" id="inviteText" rows="4" readonly></textarea>
-<button class="btn" id="invite" style="margin-top:0">💌 この文で相手に送る</button>
-<button class="btn ghost" id="copyInvite">文をコピーする</button>
-<p class="invite-steps">送り方：①上の文をコピー ②LINEやDMに貼って送る ③相手が24問に答えると相性が表示されます</p>
-</div>
 </div>
 </div>
 <a class="btn xbtn" id="shareX" href="#" target="_blank" rel="noopener" style="text-decoration:none">𝕏 Xで結果をシェアする</a>
@@ -488,13 +507,14 @@ renderCompat();
 if(partnerKey){
 $("selYou").value=partnerKey;
 renderCompat();
-$("resultOrder").insertBefore($("compatCard"),$("bookCard"));
 $("deliverTitle").textContent="— ふたりの相性診断書 —";
 }
 /* 招待文(コピーできる一文) */
 const inviteUrl="https://lovegram.jp/lovetype24.html?p="+code;
 window._inviteText="恋愛タイプ診断やってみたら、私は「"+t.name+"」だった🌸\nよかったら、あなたもやってみて。ふたりの相性も出るみたい💗\n無理のないときにどうぞ→ "+inviteUrl;
 const itEl=$("inviteText");if(itEl)itEl.value=window._inviteText;
+const FLOW_EX={ECR:"今日のひとこと文例：「会いたいなって思ったから、声かけてみた。今週どこかでごはん行かない？」",ECS:"今日のひとこと文例：「ねえ、ちょっと聞いてほしいことがあって。今、少しだけ時間ある？」",EDR:"今日のひとこと文例：「面白そうなお店見つけたんだけど、一緒に行ってみない？」",EDS:"今日のひとこと文例：「ふと思い出して連絡してみた。最近どうしてる？」",ICR:"今日のひとこと文例：「無理のない範囲で大丈夫。落ち着いたら、また話せたら嬉しいな」",ICS:"今日のひとこと文例：「いつもありがとう。あなたのペースで大丈夫だからね」",IDR:"今日のひとこと文例：「一人時間も大事にしつつ、たまに一緒に過ごせたら嬉しい」",IDS:"今日のひとこと文例：「言葉にするのは得意じゃないけど、一緒にいる時間は心地いいよ」"};
+const feEl=$("flowExample");if(feEl&&FLOW_EX[code])feEl.textContent=FLOW_EX[code];
 /* シェア文 */
 const resultUrl="https://lovegram.jp/lovetype24.html?r="+code;
 window._resultText="私の恋愛タイプはでした"+t.emoji+"\n「"+t.catch+"」\n"+codeDisp(code)+" / キーワード:"+t.kw.join("・")+"\nあなたの恋愛タイプは? #ラブグラム #恋愛タイプ診断\n"+resultUrl;
@@ -503,7 +523,7 @@ $("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(win
 function showResult(){
 const r=calcResult();
 fillResult(r.code,r.counts,r.tiedAxes,false);
-gtag('event','diagnosis_complete',{result_type:r.code,invited:partnerKey?true:false});
+gtag('event','diagnosis_complete',{diagnosis:'lovetype24',result_type:r.code,invited:partnerKey?true:false});
 if(window.lovegramSaveProfile)lovegramSaveProfile('lovetype24',r.code,TYPES[r.code].name,null);
 if(partnerKey){const sym=MATRIX[ORDER.indexOf(r.code)][ORDER.indexOf(partnerKey)];gtag('event','compatibility_complete',{my_type:r.code,partner_type:partnerKey,symbol:sym});}
 show("scr-r");
@@ -530,14 +550,14 @@ $("selYou").addEventListener("change",renderCompat);
 
 /* ================= シェア ================= */
 async function inviteShare(){
-gtag('event','share_click',{method:'invite'});
+gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'invite'});
 const text=window._inviteText||"恋愛タイプ診断、よかったらやってみて🌸 https://lovegram.jp/lovetype24.html";
 if(navigator.share){try{await navigator.share({text});return;}catch(e){}}
 try{await navigator.clipboard.writeText(text);alert("招待メッセージをコピーしました。LINEやDMに貼り付けて送ってね!");}
 catch(e){alert(text);}
 }
 async function shareResult(){
-gtag('event','share_click',{method:'text'});
+gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'text'});
 const text=window._resultText||"ラブグラム|恋愛タイプ診断 24問 https://lovegram.jp/lovetype24.html";
 if(navigator.share){
 try{await navigator.share({text});return;}catch(e){/* cancelled */}
@@ -602,7 +622,7 @@ ctx.fillText("lovegram.jp で診断してみる",W/2,cy0+ch-54);
 return cv;
 }
 async function shareImageResult(){
-gtag('event','share_click',{method:'image'});
+gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'image'});
 const key=window._myKey;
 const btn=$("shareImg");const orig=btn.textContent;
 btn.textContent="画像を作成中…";btn.disabled=true;
@@ -635,11 +655,13 @@ $("optB").addEventListener("click",()=>answer(false));
 $("share").addEventListener("click",shareResult);
 $("shareImg").addEventListener("click",shareImageResult);
 $("invite").addEventListener("click",inviteShare);
-const copyBtn=$("copyInvite");if(copyBtn)copyBtn.addEventListener("click",async()=>{gtag('event','share_click',{method:'invite_copy'});try{await navigator.clipboard.writeText(window._inviteText||"");copyBtn.textContent="コピーしました ✓";setTimeout(()=>copyBtn.textContent="文をコピーする",2000);}catch(e){const el=$("inviteText");if(el){el.select();}}});
+const copyBtn=$("copyInvite");if(copyBtn)copyBtn.addEventListener("click",async()=>{gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'invite_copy'});try{await navigator.clipboard.writeText(window._inviteText||"");copyBtn.textContent="コピーしました ✓";setTimeout(()=>copyBtn.textContent="文をコピーする",2000);}catch(e){const el=$("inviteText");if(el){el.select();}}});
 $("retry").addEventListener("click",reset);
-$("shareX").addEventListener("click",()=>gtag('event','share_click',{method:'x'}));
-document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click',{source:'lovetype24_result'})));
-const giftCta=document.getElementById('giftCta');if(giftCta)giftCta.addEventListener('click',()=>gtag('event','gift_cta_click',{source:'lovetype24_result'}));
+$("shareX").addEventListener("click",()=>gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'x'}));
+document.querySelectorAll('a[href*="amazon.co.jp"]').forEach(a=>a.addEventListener("click",()=>gtag('event','amazon_click',{diagnosis:'lovetype24',result_type:myKey,source:'lovetype24_result'})));
+const flowCopy=document.getElementById('flowCopy');if(flowCopy)flowCopy.addEventListener('click',async()=>{gtag('event','share_click',{diagnosis:'lovetype24',result_type:myKey,method:'example_copy'});const t=(document.getElementById('flowExample')||{}).textContent||'';try{await navigator.clipboard.writeText(t.replace(/^今日のひとこと文例：/,'').replace(/^「|」$/g,''));flowCopy.textContent='コピーしました ✓';setTimeout(()=>flowCopy.textContent='この文例をコピーする',2000);}catch(e){}});
+const profileCtaFlow=document.getElementById('profileCtaFlow');if(profileCtaFlow)profileCtaFlow.addEventListener('click',()=>gtag('event','cta_click',{diagnosis:'lovetype24',result_type:myKey,cta:'profile',source:'lovetype24_result'}));
+const giftCta=document.getElementById('giftCta');if(giftCta)giftCta.addEventListener('click',()=>gtag('event','gift_cta_click',{diagnosis:'lovetype24',result_type:myKey,source:'lovetype24_result'}));
 $("minis").innerHTML=["ECR","ECS","EDR","ICS"].map(k=>CHARS[k]).join("");
 if(partnerKey){
 $("normalHero").hidden=true;
